@@ -1,7 +1,7 @@
 # 轻鸿浏览器（LiteHarmonyBrowser）
 
 > 运行在华为 Lite Wearable 手表上的纯 JS 文本浏览器 / 小说阅读器。
-> 当前版本：**1.1.4（versionCode 1104）** ｜ 包名：`com.example.litewearbrowser`
+> 当前版本：**1.1.5（versionCode 1105）** ｜ 工具链 DevEco Studio 26.0.1 / SDK 26.0.1 ｜ 包名：`com.example.litewearbrowser`
 > 目标设备：HUAWEI WATCH FIT 5 Pro（408×480 方屏）+ GT 系列（466×466 圆屏）
 
 ## 一、这是什么

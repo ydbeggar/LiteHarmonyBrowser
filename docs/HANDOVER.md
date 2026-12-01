@@ -809,6 +809,57 @@ Lite `input` 专属属性仅 `type / checked / name / value`，`type` 只支持 
 - 内置默认值改变了 `enabled` 语义后，要复查依赖该字段做视图切换的逻辑——「功能入口变化」可能连带破坏组件初始化路径。
 - `input` 的 `type` 只能用 `button / checkbox / radio / text`；要输入必须 `text`。
 
+## 五之四十六、DevEco Studio 26.0.1 适配（2026-12-01）
+
+### 1. 环境变化
+
+| 项 | 升级前 | 升级后 |
+|---|---|---|
+| DevEco Studio | 26.0.0.x | **26.0.1.450**（build DS-261.23567.138.36.2601450） |
+| SDK | HarmonyOS 26.0.0（26.0.0.105） | **HarmonyOS 26.0.1（26.0.1.130）** |
+| hvigor / plugin | 5.x | **6.26.22** |
+| 内置 Node | — | v24.14.1 |
+| JBR | — | OpenJDK 25.0.2（最低要求 21） |
+| IDE 配置目录 | `DevEcoStudio` | `DevEcoStudio26.0` |
+
+### 2. 唯一的阻断性错误
+
+```
+00303313 Configuration Error
+compileSdkVersion is incompatible with the current DevEco Studio version.
+configured version: 26.0.0, DevEco Studio version: 26.0.1.
+```
+
+原因：`build-profile.json5` 的 `products[0].compileSdkVersion` 显式写了 `"26.0.0"`。新版要求**不显式配置**（用 IDE 内置 SDK）。
+
+**修复**：从 `build-profile.json5`（本机）与 `build-profile.example.json5`（仓库模板）中删除 `compileSdkVersion` 字段。删除后构建直接通过，无需改 `targetSdkVersion` / `compatibleSdkVersion`（仍为 `6.1.0(23)`）。
+
+### 3. hvigor 6.26 的字段行为变化
+
+| 字段 | 旧 hvigor（5.x/26.0.0） | 新 hvigor（6.26.22） | 处理 |
+|---|---|---|---|
+| `apiVersion.compileSdkType` | **被删除** | 生成 `"HarmonyOS"` | pack-app 改为「缺失才补」 |
+| `apiVersion.compileSdkVersion` | **被删除** | 生成 `"26.0.1.130"` | pack-app 改为「缺失才补」，**不再覆盖成 6.1.1.125** |
+| `module.package` | 被删除 | 生成模板默认值 `com.example.myapplication`（**错误**） | pack-app 强制校正为 `bundleName` |
+| `manifest.compatibleSdkVersionStage` | 生成 `""` | 同 | pack-app 仍删除 |
+| `pack.info` 的 `modules[].apiVersion` | 生成 | 同 | pack-app 仍删除 |
+| 新增 `compatiblePatchAPIVersion` / `targetMinorAPIVersion` 等 | 无 | 有 | 原样保留 |
+
+### 4. 产物
+
+- `versionCode 1105 / versionName 1.1.5`（v1.1.4 的已发布产物保留不动）。
+- 清空 `entry\build` 与 `.hvigor` 后全量构建：47 条目、0 PNG、0 `.bc`，页面 JS 体积不变。
+- 冒烟 147/147、`verify-build` 通过；`config.json` 实测 `compileSdkVersion = 26.0.1.130`、`module.package = com.example.litewearbrowser`。
+
+### 5. 其他适配说明
+
+- `hvigor/hvigor-config.json5` 与 `oh-package.json5` 的 `modelVersion` 仍用 `5.0.0`：新 IDE 自带模板同样是 `5.0.0`，无需升级。
+- `hvigorfile.ts` 继续用 `legacyAppTasks` / `legacyHapTasks`（FA + Lite 模型必须走 legacy 任务链）。
+- `tools/build.ps1` 的路径（`Program Files\Huawei\DevEco Studio\tools\{node,hvigor,jbr}`、`sdk`）未变，无需修改。
+- `sdk/default/openharmony/previewer/liteWearable` 仍存在，Lite 预览器可继续使用。
+- 模拟器入口由 `Simulator.exe` 变为 `tools/emulator/Emulator.exe`（仅影响手动调试，不影响构建）。
+- 签名材料与 `build-profile.json5` 的 `signingConfigs` 未受影响；该文件本就被 `.gitignore` 排除，新机器需重新配置。
+
 ## 六、待办（按优先级）
 
 > **2026-11-26 更新**：当前优先项已变为 **v1.1.1 GT 受限档真机回归 + FIT5 完整档 P2/P3 回归**（见五之四十第 8~9 条与 `交付-真机待验清单-v1.0.8-P2P3.md`）。以下 0~6 为 v1.0.3/v1.0.7 历史待办，除 bin 安装链路外多数已被后续版本覆盖，保留作背景。

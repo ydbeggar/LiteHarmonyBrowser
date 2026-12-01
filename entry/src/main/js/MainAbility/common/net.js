@@ -267,7 +267,7 @@ function request(url, cb, opts) {
         header['Accept'] = 'application/json,text/plain,*/*';
       }
       if (!header['User-Agent']) {
-        header['User-Agent'] = 'LiteHarmonyBrowser/1.1.4';
+        header['User-Agent'] = 'LiteHarmonyBrowser/1.1.5';
       }
       fetch.fetch({
         url: url,

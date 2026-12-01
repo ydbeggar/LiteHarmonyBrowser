@@ -1,9 +1,14 @@
 # 轻鸿浏览器 · 安装与构建说明
 
-> **版本提示（2026-11-26 更新）**：本文前半部分是 1.0.1 时期排查「解压 hap 失败 / error 40」的历史记录，
-> 结论仍然有效，但**产物名、版本号与补丁流程已过时**。当前版本为 **1.1.2(1102)**，
+> **版本提示（2026-12-01 更新）**：本文前半部分是 1.0.1 时期排查「解压 hap 失败 / error 40」的历史记录，
+> 结论仍然有效，但**产物名、版本号与补丁流程已过时**。当前版本为 **1.1.5(1105)**，工具链为
+> **DevEco Studio 26.0.1.450 / SDK 26.0.1（26.0.1.130）/ hvigor 6.26.22**。
 > 补丁与打包已由 `tools/pack-app.ps1` 自动完成，一条命令：`pwsh -File tools/build.ps1`。
-> 最新状态、产物 SHA256 与待办请看 `docs/HANDOVER.md` 的「五之四十一」。
+> 最新状态、产物 SHA256 与待办请看 `docs/HANDOVER.md` 的「五之四十六」。
+>
+> **DevEco 26.0.1 起注意**：`build-profile.json5` 的 `compileSdkVersion` **必须移除**（显式写 `26.0.0` 会报
+> `00303313 compileSdkVersion is incompatible`）；`apiVersion.compileSdkVersion` 由 hvigor 自动写为 `26.0.1.130`，
+> `pack-app.ps1` 只在该字段缺失时才补。
 
 ## 1. 产物
 

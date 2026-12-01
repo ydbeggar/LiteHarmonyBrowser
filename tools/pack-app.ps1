@@ -3,12 +3,15 @@
   把 hvigor 产出的 entry-default-unsigned.hap 打成可交给签名工具 / 应用调测助手使用的成品包。
 
 .DESCRIPTION
-  hvigor（API 26）在 Lite 合并阶段会主动删掉一组「旧版调测助手」依赖的字段，
-  直接拿 entry-default-unsigned.hap 去签名会在安装时提示「解压hap失败」。
-  本脚本按 docs/install.md 记录的补丁表逐项补回，并组装 .app 包：
+  hvigor 在 Lite 合并阶段对不同版本的字段处理不一致：
+  旧版（API 26.0.0 / hvigor 5.x）会主动删掉一组「旧版调测助手」依赖的字段，
+  新版（DevEco 26.0.1 / hvigor 6.26）会自己生成 compileSdkType / compileSdkVersion，
+  但 module.package 仍取到模板默认值 com.example.myapplication。
+  本脚本按 docs/install.md 的补丁表统一收敛，并组装 .app 包：
 
-    config.json  : app.apiVersion.compileSdkType / compileSdkVersion、
-                   app.appEnvironments、module.mainAbility、module.package，
+    config.json  : 缺失时补 app.apiVersion.compileSdkType / compileSdkVersion
+                   （已有则保留 hvigor 生成值，不覆盖）、app.appEnvironments、
+                   module.mainAbility、module.package 校正为 bundleName，
                    deviceConfig 置 {}，abilities[] 去掉 skills / visible
     manifest.json: 删除 compatibleSdkVersionStage
     pack.info    : 删除 modules[].apiVersion
@@ -16,14 +19,16 @@
 
 .EXAMPLE
   pwsh -File tools/pack-app.ps1
-  pwsh -File tools/pack-app.ps1 -CompileSdkVersion "6.1.1.125"
+  pwsh -File tools/pack-app.ps1 -CompileSdkVersion "26.0.1.130"   # 强制指定时才覆盖
 #>
 [CmdletBinding()]
 param(
   [string]$Hap = "entry\build\default\outputs\default\entry-default-unsigned.hap",
   [string]$OutDir = "dist\unsigned",
-  [string]$CompileSdkType = "HarmonyOS",
-  [string]$CompileSdkVersion = "6.1.1.125",
+  # 留空 = 保留 hvigor 生成的 compileSdkType / compileSdkVersion（推荐）；
+  # 仅在工具链未生成该字段时按传入值补回。
+  [string]$CompileSdkType = "",
+  [string]$CompileSdkVersion = "",
   [string]$MainAbility = ".MainAbility",
   # 固定条目时间戳，让同样的输入产出同样的字节（便于记录 SHA256 做回归比对）
   [string]$Timestamp = "2026-01-01T00:00:00+08:00",
@@ -88,10 +93,19 @@ $configText = [System.Text.Encoding]::UTF8.GetString($entries["config.json"])
 $config = $configText | ConvertFrom-Json
 
 $apiVersion = $config.app.apiVersion
-$apiVersion | Add-Member -NotePropertyName compileSdkType -NotePropertyValue $CompileSdkType -Force
-$apiVersion | Add-Member -NotePropertyName compileSdkVersion -NotePropertyValue $CompileSdkVersion -Force
+# DevEco 26.0.1 / hvigor 6.26 会自己生成 compileSdkType+compileSdkVersion（如 26.0.1.130），
+# 旧版 hvigor 会删除它们。只在缺失时补，避免把新工具链的值覆盖成旧硬编码。
+if ($CompileSdkType) {
+  $apiVersion | Add-Member -NotePropertyName compileSdkType -NotePropertyValue $CompileSdkType -Force
+} elseif ($null -eq $apiVersion.PSObject.Properties['compileSdkType']) {
+  $apiVersion | Add-Member -NotePropertyName compileSdkType -NotePropertyValue 'HarmonyOS' -Force
+}
+if ($CompileSdkVersion) {
+  $apiVersion | Add-Member -NotePropertyName compileSdkVersion -NotePropertyValue $CompileSdkVersion -Force
+}
 $config.app | Add-Member -NotePropertyName appEnvironments -NotePropertyValue @() -Force
 $config.module | Add-Member -NotePropertyName mainAbility -NotePropertyValue $MainAbility -Force
+# 新 hvigor 会把 module.package 写成模板默认值 com.example.myapplication，必须校正为真实包名
 $config.module | Add-Member -NotePropertyName package -NotePropertyValue $config.app.bundleName -Force
 $config.deviceConfig = [pscustomobject]@{}
 
@@ -241,7 +255,7 @@ $appHash = (Get-FileHash $appOut -Algorithm SHA256).Hash
 
 Write-Host ""
 Write-Host "版本        : $versionName ($versionCode)"
-Write-Host "config.json : compileSdkType=$CompileSdkType compileSdkVersion=$CompileSdkVersion mainAbility=$MainAbility package=$($config.app.bundleName) abilities=$abilityCount"
+Write-Host "config.json : compileSdkType=$($apiVersion.compileSdkType) compileSdkVersion=$($apiVersion.compileSdkVersion) mainAbility=$MainAbility package=$($config.module.package) abilities=$abilityCount"
 Write-Host "pack.info   : 移除 modules[].apiVersion 共 $apiDrop 处"
 Write-Host "BIN-only    : 移除页面 PNG $droppedPng 个（保留 .png.bin）"
 if ($KeepBytecode) {

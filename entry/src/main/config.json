@@ -3,8 +3,8 @@
     "bundleName": "com.example.litewearbrowser",
     "vendor": "example",
     "version": {
-      "code": 1104,
-      "name": "1.1.4"
+      "code": 1105,
+      "name": "1.1.5"
     },
     "apiVersion": {
       "compatible": 60100023,
