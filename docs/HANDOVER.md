@@ -850,6 +850,7 @@ configured version: 26.0.0, DevEco Studio version: 26.0.1.
 - `versionCode 1105 / versionName 1.1.5`（v1.1.4 的已发布产物保留不动）。
 - 清空 `entry\build` 与 `.hvigor` 后全量构建：47 条目、0 PNG、0 `.bc`，页面 JS 体积不变。
 - 冒烟 147/147、`verify-build` 通过；`config.json` 实测 `compileSdkVersion = 26.0.1.130`、`module.package = com.example.litewearbrowser`。
+- **真机确认（2026-12-02）**：用户实测 v1.1.5 在 FIT 5 Pro 上安装可用，安装器接受 `compileSdkVersion = 26.0.1.130`；备选包（6.1.1.125）仅留档。
 
 ### 5. 其他适配说明
 
