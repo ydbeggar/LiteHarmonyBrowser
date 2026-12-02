@@ -62,12 +62,21 @@ cd LiteHarmonyBrowser
 
 ### 推送到两个远端
 
+`origin` 已配置**两个 pushurl**（GitHub 在前、GitCode 在后），所以一次 `git push` 会同时推两端：
+
 ```powershell
-git push origin main && git push origin --tags     # GitHub
-git push gitcode main && git push gitcode --tags   # GitCode
+git push                # 等于同时推 GitHub + GitCode（main）
+git push --tags         # 标签同样双推
 ```
 
-或一条命令：
+需要单独操作某一端时用独立 remote：
+
+```powershell
+git push gitcode main   # 只推 GitCode
+git push origin main    # 同样会双推（因为 origin 有两个 pushurl）
+```
+
+需要逐项汇总时：
 
 ```powershell
 pwsh -File tools\sync-remotes.ps1
