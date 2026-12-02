@@ -48,11 +48,29 @@ pwsh -File tools\build.ps1
 
 ## 五、Git 使用
 
-默认分支 `main`，已有标签 `v1.1.1`、`v1.1.2`、`v1.1.3`、`v1.1.4`。
+默认分支 `main`，已有标签 `v1.1.0`～`v1.1.5`。仓库双托管，内容完全一致：
+
+| 远端 | 地址 |
+|---|---|
+| `origin`（GitHub） | https://github.com/ydbeggar/LiteHarmonyBrowser |
+| `gitcode`（GitCode） | https://gitcode.com/ydbeggar/LiteHarmonyBrowser |
 
 ```powershell
-git clone https://github.com/ydbeggar/LiteHarmonyBrowser.git
+git clone https://github.com/ydbeggar/LiteHarmonyBrowser.git   # 或 gitcode.com 地址
 cd LiteHarmonyBrowser
+```
+
+### 推送到两个远端
+
+```powershell
+git push origin main && git push origin --tags     # GitHub
+git push gitcode main && git push gitcode --tags   # GitCode
+```
+
+或一条命令：
+
+```powershell
+pwsh -File tools\sync-remotes.ps1
 ```
 
 ### 保存一次版本（最常用）
