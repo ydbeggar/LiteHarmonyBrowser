@@ -41,10 +41,41 @@ dist/                     历史构建产物（HAP/APP）
 在工程根目录执行：
 
 ```powershell
-pwsh -File tools\build.ps1
+tools\build.cmd            # 推荐：自动绕过执行策略限制（内部用 pwsh 7）
+pwsh -ExecutionPolicy Bypass -File tools\build.ps1   # 等价写法
 ```
 
 流程：冒烟测试（147 条）→ hvigor release 构建 → `pack-app.ps1` 打包到 `dist/unsigned/`（默认剔除 `.bc` 字节码，`-KeepBytecode` 可保留）→ `verify-build.ps1` 检查 0 PNG、0 `.bc`、双端页面齐全、页面 JS <112KB。
+
+> **执行策略**：本机 PowerShell 默认 `Restricted`，直接 `pwsh -File tools\build.ps1` 会被拒绝（"脚本未进行数字签名"）。`build.cmd` 已带 `-ExecutionPolicy Bypass`，不需要改系统策略。
+
+### 工具链来源
+
+本机**不需要**单独安装 commandline-tools：`tools/deveco-env.ps1` 会自动定位 DevEco Studio 安装目录里的 hvigor / node / jbr / SDK，并把 PATH 注入当前会话。
+
+```powershell
+. tools\deveco-env.ps1              # 打印工具链路径
+. tools\deveco-env.ps1 -Apply       # 同时注入 DEVECO_SDK_HOME / NODE_HOME / JAVA_HOME / PATH
+```
+
+装到非默认目录时，设 `DEVECO_HOME` 指向安装根目录即可。
+
+### 当前环境（2026-12 实测）
+
+| 项 | 值 |
+|---|---|
+| DevEco Studio | 26.0.1.450（`build.txt` = DS-261.23567.138.36.2601450） |
+| SDK | HarmonyOS 26.0.1（26.0.1.130，API 26） |
+| hvigor | 6.26.22 |
+| 内置 Node | `tools\node\node.exe` |
+| hdc | `sdk\default\openharmony\toolchains\hdc.exe` |
+
+### 关于产物哈希
+
+- **同机可复现**：清理 `entry/build` 后重新构建，两次得到的 HAP 字节一致。
+- **跨机不保证一致**：hvigor 给每个 JS 模块分配的 webpack 模块 ID 由文件枚举顺序决定，换机器后 ID 会重编号（页面 JS 各差几字节，整包约差 46 B）。已验证 20 个页面 JS 在"数字归一化"后与发布版完全一致，属**语义等价**，功能无差异。
+- 因此 `README` / 交付包里记录的 SHA256 只用于**同一台机器**的回归比对；跨机请比对条目数、`.bc`/PNG 数量与冒烟通过数。
+
 
 ## 五、Git 使用
 
