@@ -134,21 +134,6 @@ function buildUrl(query) {
   return SearchCfg.URL_BASE + percentEncode(q);
 }
 
-/** v1.2.0.r 热修：同一关键词的候选入口（按序回退；首项与 buildUrl 相同）。 */
-function buildUrls(query) {
-  var q = Url.trim(String(query === null || query === undefined ? '' : query));
-  if (!q) {
-    return [];
-  }
-  var enc = percentEncode(q);
-  var bases = SearchCfg.URL_BASES || [SearchCfg.URL_BASE];
-  var out = [];
-  for (var i = 0; i < bases.length; i += 1) {
-    out.push(bases[i] + enc);
-  }
-  return out;
-}
-
 /** 取 <tag> 与 </tag> 之间的纯文本（支持 <tag attr> 写法）。 */
 function tagText(block, tag) {
   var needle = '<' + tag;
@@ -220,7 +205,6 @@ function parse(rawXml) {
 
 export default {
   buildUrl: buildUrl,
-  buildUrls: buildUrls,
   parse: parse,
   percentEncode: percentEncode,
   textOf: textOf

@@ -215,61 +215,38 @@ export default {
     this.isFailed = false;
     this.loadingText = '正在搜索…';
     this.startWait();
-    /* 「搜索」：Bing RSS 返回结果（同网页搜索）；打开结果时才走 DeepSeek Fetch。
-       v1.2.0.r 热修：多入口串行回退（cn -> www -> global）+ 不带 Range。 */
-    var urls = Search.buildUrls(q);
-    var ui = 0;
-    var lastReason = '';
-    function tryNext() {
-      if (ui >= urls.length) {
+    /* 「搜索」：用 Bing RSS 返回结果（同主页网页搜索）；打开结果时才走 DeepSeek Fetch */
+    Net.fetchText(Search.buildUrl(q), {
+      onSuccess: function (text) {
         that.stopWait();
         that.isLoading = false;
-        that.showFail('搜索失败', lastReason === 'timeout' ? '网络超时' : '无法连接搜索服务');
-        return;
-      }
-      var target = urls[ui];
-      ui += 1;
-      Net.fetchText(target, {
-        onSuccess: function (text) {
-          var r = Search.parse(text);
-          if (r.kind === 'error') {
-            /* 非 RSS：换下一个入口 */
-            tryNext();
-            return;
-          }
-          that.stopWait();
-          that.isLoading = false;
-          if (!r.items || r.items.length < 1) {
-            that.showFail('没有找到相关结果', '换个关键词试试');
-            return;
-          }
-          var items = [];
-          for (var i = 0; i < r.items.length; i += 1) {
-            var it = r.items[i];
-            items.push({
-              title: it.title || it.url,
-              siteName: it.sub || '',
-              date: '',
-              snippet: it.summary || it.sub || '',
-              url: it.url || ''
-            });
-          }
-          that.items = items;
-          that.hasResults = true;
-          that.isFailed = false;
-          Crown.applyLater(that, [['aiList', true]]);
-        },
-        onFail: function (reason) {
-          lastReason = reason || lastReason;
-          tryNext();
+        var r = Search.parse(text);
+        if (r.kind === 'error' || !r.items || r.items.length < 1) {
+          that.showFail('没有找到相关结果', '换个关键词试试');
+          return;
         }
-      }, {
-        maxChars: 15000,
-        noRange: true,
-        accept: 'application/rss+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.8'
-      });
-    }
-    tryNext();
+        var items = [];
+        for (var i = 0; i < r.items.length; i += 1) {
+          var it = r.items[i];
+          items.push({
+            title: it.title || it.url,
+            siteName: it.sub || '',
+            date: '',
+            snippet: it.summary || it.sub || '',
+            url: it.url || ''
+          });
+        }
+        that.items = items;
+        that.hasResults = true;
+        that.isFailed = false;
+        Crown.applyLater(that, [['aiList', true]]);
+      },
+      onFail: function (reason) {
+        that.stopWait();
+        that.isLoading = false;
+        that.showFail('搜索失败', reason === 'timeout' ? '网络超时' : '无法连接搜索服务');
+      }
+    }, { maxChars: 15000 });
   },
 
   fetchPage(url) {

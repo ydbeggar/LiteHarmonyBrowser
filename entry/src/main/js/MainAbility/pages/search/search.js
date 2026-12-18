@@ -138,49 +138,31 @@ export default {
     this.isFailed = false;
     this.startSpin();
 
-    /* v1.2.0.r 热修：必应 RSS 多入口串行回退（cn -> www -> global）。
-       入口间仍严格串行（common/net.js 的序号令牌会丢弃被覆盖请求的回调）；
-       请求不带 Range、Accept 优先 RSS/XML（部分网络对 Range 响应/重定向处理异常）。 */
+    /* 单请求取 10 条。注意不能并发多个 fetchText：common/net.js 的序号令牌
+       会把前一个未完成请求的回调静默丢弃（1.5.0 卡「正在搜索」的根因）。 */
     var that = this;
-    var urls = Search.buildUrls(q);
-    var ui = 0;
-    var lastReason = '';
-    function tryNext() {
-      if (ui >= urls.length) {
-        that.onFail(lastReason || 'unreachable');
-        return;
-      }
-      var target = urls[ui];
-      ui += 1;
-      Net.fetchText(target, {
-        onSuccess: function (text) {
-          var r = Search.parse(text);
-          if (r.kind === 'error') {
-            /* 非 RSS（3xx 跳转页 / 反爬 HTML / 错误页）：换下一个入口 */
-            tryNext();
-            return;
-          }
-          if (r.items.length === 0) {
-            that.stopSpin();
-            that.isLoading = false;
-            that.hasResults = false;
-            that.isFailed = false;
-            that.emptyTitle = '没有找到「' + q + '」相关结果';
-            Fade.fadeIn(that);
-            return;
-          }
-          that.showResults(r.items, q);
-        },
-        onFail: function (reason) {
-          lastReason = reason || lastReason;
-          tryNext();
+    Net.fetchText(Search.buildUrl(q), {
+      onSuccess: function (text) {
+        var r = Search.parse(text);
+        if (r.kind === 'error') {
+          that.onFail('unreachable');
+          return;
         }
-      }, {
-        noRange: true,
-        accept: 'application/rss+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.8'
-      });
-    }
-    tryNext();
+        if (r.items.length === 0) {
+          that.stopSpin();
+          that.isLoading = false;
+          that.hasResults = false;
+          that.isFailed = false;
+          that.emptyTitle = '没有找到「' + q + '」相关结果';
+          Fade.fadeIn(that);
+          return;
+        }
+        that.showResults(r.items, q);
+      },
+      onFail: function (reason) {
+        that.onFail(reason);
+      }
+    });
   },
 
   showResults(items, q) {
@@ -204,10 +186,6 @@ export default {
     this.isFailed = true;
     this.failTitle = pair[0];
     this.failSub = pair[1];
-    /* v1.2.0.r：把 HTTP 状态透出（如 403/302），便于排查网络侧拦截；其余保持友好文案 */
-    if (reason && String(reason).indexOf('http-') === 0) {
-      this.failSub = '搜索服务返回 ' + String(reason).substring(5) + '，请稍后重试';
-    }
     Fade.fadeIn(this);
   },
 

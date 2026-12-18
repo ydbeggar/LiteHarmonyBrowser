@@ -11,7 +11,6 @@ import fetch from '@system.fetch';
 import network from '@system.network';
 import Config from './config.js';
 import Layout from './layout.js';
-import Url from './url.js';
 
 var seq = 0;
 
@@ -28,35 +27,6 @@ function syscap(name) {
 
 function classify(code) {
   return Number(code) === 28 ? 'timeout' : 'unreachable';
-}
-
-/**
- * v1.2.0.r 热修：取 3xx 重定向目标。
- * @system.fetch 不保证跟随重定向（libcurl 语义）：优先读响应头 location，
- * 没有则从 "Object moved" 页里的 href="..." 提取。
- */
-function redirectTarget(response, data) {
-  var hs = response ? response.headers : null;
-  if (hs && typeof hs === 'object') {
-    var keys = Object.keys(hs);
-    for (var i = 0; i < keys.length; i += 1) {
-      if (String(keys[i]).toLowerCase() === 'location') {
-        var v = hs[keys[i]];
-        if (v !== null && v !== undefined && String(v)) {
-          return String(v);
-        }
-      }
-    }
-  }
-  var s = typeof data === 'string' ? data : '';
-  var k = s.indexOf('href="');
-  if (k >= 0) {
-    var e = s.indexOf('"', k + 6);
-    if (e > k + 6) {
-      return s.substring(k + 6, e).split('&amp;').join('&');
-    }
-  }
-  return '';
 }
 
 function checkNetwork(ok) {
@@ -101,12 +71,9 @@ function checkNetwork(ok) {
 /**
  * @param {string} url absolute http(s) URL
  * @param {{onSuccess:function,onFail:function}} cb
- * @param {{maxChars:number,maxBytes:number,timeoutMs:number,noRange:boolean,
- *          accept:string}=} opts
- *        maxChars 默认按当前设备档位（Layout.net().parseWindowChars）；
- *        timeoutMs 默认按当前设备档位（FIT 20s / 慢速档 60s）；
- *        noRange=true 不发送 Range 头（搜索等动态接口用）；
- *        accept 覆盖 Accept 头（默认 HTML 优先）。
+ * @param {{maxChars:number,timeoutMs:number}=} opts
+ *        maxChars 默认按当前设备档位（Layout.net().maxResp）；
+ *        timeoutMs 默认按当前设备档位（FIT 20s / 慢速档 60s）。
  */
 function fetchText(url, cb, opts) {
   var callbacks = cb || {};
@@ -120,11 +87,6 @@ function fetchText(url, cb, opts) {
   var mySeq = seq;
   var finished = false;
   var timer = 0;
-  /* v1.2.0.r 热修：可选请求选项 + 3xx 最大跟随跳数 */
-  var noRange = !!(opts && opts.noRange);
-  var accept = opts && opts.accept ? String(opts.accept)
-    : 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8';
-  var maxHops = 2;
 
   function fail(reason) {
     if (finished || mySeq !== seq) {
@@ -161,57 +123,52 @@ function fetchText(url, cb, opts) {
     }
   }
 
-  function buildHeader() {
-    var h = {
-      'Accept': accept,
-      'Accept-Language': 'zh-CN,zh;q=0.9',
-      /* 设备实测 @system.fetch 会自动解压 gzip（见 pages/diag），
-         大站压缩比 3~5 倍，直接省掉 60%~80% 的传输时间 */
-      'Accept-Encoding': Config.ACCEPT_ENCODING,
-      'User-Agent': 'Mozilla/5.0 (Linux; Android 12; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36'
-    };
-    /* 只取前 byteLimit 字节：支持 Range 的站点可省下大半流量，
-       不支持的站点会返回 200 全量，仍由下方长度检查兜住。
-       v1.2.0.r 热修：noRange 时不带 Range（动态搜索接口用）。 */
-    if (!noRange) {
-      h['Range'] = 'bytes=0-' + (byteLimit - 1);
-    }
-    return h;
+  if (!syscap('SystemCapability.Communication.NetStack')) {
+    setTimeout(function () {
+      fail('unsupported');
+    }, 0);
+    return { seq: mySeq };
   }
 
-  function startFetch(target, hop) {
+  checkNetwork(function (online) {
+    if (finished || mySeq !== seq) {
+      return;
+    }
+    if (!online) {
+      fail('offline');
+      return;
+    }
+    timer = setTimeout(function () {
+      fail('timeout');
+    }, timeoutMs);
     try {
       fetch.fetch({
-        url: target,
+        url: url,
         method: 'GET',
         responseType: 'text',
         /* 手机端 UA 固定不变，保证站点返回 WAP 轻量页 */
-        header: buildHeader(),
+        header: {
+          'Accept': 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'zh-CN,zh;q=0.9',
+          /* 设备实测 @system.fetch 会自动解压 gzip（见 pages/diag），
+             大站压缩比 3~5 倍，直接省掉 60%~80% 的传输时间 */
+          'Accept-Encoding': Config.ACCEPT_ENCODING,
+          'User-Agent': 'Mozilla/5.0 (Linux; Android 12; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+          /* 只取前 byteLimit 字节：支持 Range 的站点可省下大半流量，
+             不支持的站点会返回 200 全量，仍由下方长度检查兜住。
+             Range 是字节单位，与解析字符窗口（parseWindowChars）独立。 */
+          'Range': 'bytes=0-' + (byteLimit - 1)
+        },
         success: function (response) {
           if (finished || mySeq !== seq) {
             return;
           }
           var code = response && response.code ? Number(response.code) : 0;
-          var data = response ? response.data : '';
-          /* v1.2.0.r 热修：3xx 手动跟随（最多 maxHops 跳；超限/无目标按失败处理） */
-          if (code >= 300 && code < 400) {
-            if (hop < maxHops) {
-              var next = redirectTarget(response, data);
-              if (next) {
-                var abs = Url.resolve(target, next);
-                if (abs) {
-                  startFetch(abs, hop + 1);
-                  return;
-                }
-              }
-            }
-            fail('http-' + code);
-            return;
-          }
           if (code >= 400) {
-            fail('http-' + code);
+            fail('unreachable');
             return;
           }
+          var data = response ? response.data : '';
           if (typeof data !== 'string') {
             succeed('');
             return;
@@ -238,27 +195,6 @@ function fetchText(url, cb, opts) {
     } catch (err) {
       fail('unreachable');
     }
-  }
-
-  if (!syscap('SystemCapability.Communication.NetStack')) {
-    setTimeout(function () {
-      fail('unsupported');
-    }, 0);
-    return { seq: mySeq };
-  }
-
-  checkNetwork(function (online) {
-    if (finished || mySeq !== seq) {
-      return;
-    }
-    if (!online) {
-      fail('offline');
-      return;
-    }
-    timer = setTimeout(function () {
-      fail('timeout');
-    }, timeoutMs);
-    startFetch(url, 0);
   });
 
   return { seq: mySeq };

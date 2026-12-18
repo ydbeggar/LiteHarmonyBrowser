@@ -17,16 +17,16 @@
 - 无 WebView，全部由 `@system.fetch` + 自研 HTML/RSS 解析 + 分页渲染实现。
 - 最终 HAP 为 **BIN-only**：页面图片和应用图标均为 `.bin`，安装包内 0 个 PNG（源文件开发阶段仍保留 PNG）。
 - 打包**不含 `.bc` 字节码**：运行时直接解析同名 `.js`。
-- **v1.2.0.r 体积**：剔除 9 个圆屏页面与全部圆屏分支后，HAP 329,816 → **187,926 B（-43.0%）**，`.app` 179,031 B（含搜索热修）。
+- **v1.2.0.r 体积**：剔除 9 个圆屏页面与全部圆屏分支后，HAP 329,816 → **182,347 B（-44.7%）**，`.app` 173,426 B。
 - **平台版本**：`compatibleSdkVersion = targetSdkVersion = 6.1.0(23)`，即最低要求 HarmonyOS 6.1.0 / API 23。
 
 ## 二、下载
 
 每个版本的**未签名 `.app`** 可在仓库的 [Releases](https://github.com/ydbeggar/LiteHarmonyBrowser/releases) 页面下载。由于 GitHub 不允许直接上传 `.app` 扩展名，附件以 zip 封装，解压后得到同名 `.app`。
 
-当前最新 **v1.2.0.r**（含 2026-12-18 搜索热修）：`LiteHarmonyBrowser-v1.2.0.r-unsigned-final.app`，179,031 B，
-SHA256 `139922535F4BB81C38F939B4B3A896A38239C2F36CD0AF6DFC7F27A55F388051`；
-同名 `.hap` 187,926 B，SHA256 `A865E5D7206651E8956D4CE826F0E75466FE1D368C973111E7B8D4A42AEECEA4`。
+当前最新 **v1.2.0.r**：`LiteHarmonyBrowser-v1.2.0.r-unsigned-final.app`，173,426 B，
+SHA256 `76132D3F5D3B21EB746BDDCEF19194E83C86F26556575BE6588D97B49813E6F7`；
+同名 `.hap` 182,347 B，SHA256 `B2ACDA367AB11C9901454D9AB3506BE8D95A152FF1B39FDD1F5ED71822AD785F`。
 
 未签名包需使用 DevEco Studio 配置本机签名后再安装或上架；仓库内 `dist/unsigned/` 同时保留了历史未签名 `.hap` / `.app`。
 

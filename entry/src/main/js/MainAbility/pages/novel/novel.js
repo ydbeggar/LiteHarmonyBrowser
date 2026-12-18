@@ -1,14 +1,15 @@
 /**
  * 小说搜索页（Bing RSS 模式）。
  * 流程：输入小说名 → 拼接"搜索词+笔趣阁"发 Bing RSS → 解析结果 → 自动打开第一个链接。
- * Bing RSS: <query>+笔趣阁&format=rss（v1.2.0.r 起经 common/search.js 多入口回退）
+ * Bing RSS: https://www.bing.com/search?q=<query>+笔趣阁&format=rss
  */
 import Route from '../../common/route.js';
 import Net from '../../common/net.js';
 import Layout from '../../common/layout.js';
-import Search from '../../common/search.js';
 
 var READER_PAGE = 'pages/reader/reader';
+var BING_RSS = 'https://www.bing.com/search?q=';
+var BING_SUFFIX = '&format=rss';
 
 export default {
   data: {
@@ -62,49 +63,21 @@ export default {
     this.isLoading = true;
     this.hasResults = false;
     this.isFailed = false;
-    /* Bing RSS 搜索：搜索词+笔趣阁，靠摘要关键词过滤识别小说站。
-       v1.2.0.r 热修：多入口串行回退（cn -> www -> global）+ 不带 Range。 */
+    /* Bing RSS 搜索：搜索词+笔趣阁，靠摘要关键词过滤识别小说站 */
     var searchQ = q + ' 笔趣阁';
-    var urls = Search.buildUrls(searchQ);
+    var url = BING_RSS + encodeURIComponent(searchQ) + BING_SUFFIX;
     var that = this;
-    var ui = 0;
-    var lastReason = '';
-    var lastText = '';
-    function tryNext() {
-      if (ui >= urls.length) {
-        if (lastText) {
-          that.parseRss(lastText);
-          return;
-        }
+    Net.fetchText(url, {
+      onSuccess: function (text) {
+        that.parseRss(text);
+      },
+      onFail: function (reason) {
         that.isLoading = false;
         that.isFailed = true;
         that.failTitle = '搜索失败';
-        that.failSub = lastReason === 'timeout' ? '网络超时，请重试' : '无法连接搜索服务';
-        return;
+        that.failSub = reason === 'timeout' ? '网络超时，请重试' : '无法连接搜索服务';
       }
-      var target = urls[ui];
-      ui += 1;
-      Net.fetchText(target, {
-        onSuccess: function (text) {
-          lastText = text || '';
-          if (lastText.indexOf('<item>') < 0) {
-            /* 非 RSS（重定向页 / 验证页）：换下一个入口 */
-            tryNext();
-            return;
-          }
-          that.parseRss(lastText);
-        },
-        onFail: function (reason) {
-          lastReason = reason || lastReason;
-          tryNext();
-        }
-      }, {
-        maxChars: 15000,
-        noRange: true,
-        accept: 'application/rss+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.8'
-      });
-    }
-    tryNext();
+    }, { maxChars: 15000 });
   },
 
   /* 解析 Bing RSS XML：提取 <link>/<title>/<description>，按摘要关键词识别小说站。

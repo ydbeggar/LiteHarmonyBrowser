@@ -888,22 +888,6 @@ function runSearchCases() {
     eq(Search.buildUrl(''), '');
   });
 
-  test('v1.2.0.r: buildUrls returns ordered fallback entries (cn -> www -> global)', function () {
-    const urls = Search.buildUrls('好');
-    eq(Array.isArray(urls), true);
-    eq(urls.length, 3);
-    eq(urls[0], Search.buildUrl('好'), 'first entry equals buildUrl');
-    eq(urls[0].indexOf('cn.bing.com'), 8, 'cn first: ' + urls[0]);
-    eq(urls[1].indexOf('www.bing.com') > 0, true, 'www second');
-    eq(urls[2].indexOf('global.bing.com') > 0, true, 'global third');
-    for (let i = 0; i < urls.length; i += 1) {
-      eq(urls[i].indexOf('%E5%A5%BD') > 0, true, 'encoded query in ' + urls[i]);
-      eq(urls[i].indexOf('format=rss') > 0, true, 'rss format in ' + urls[i]);
-    }
-    eq(Search.buildUrls('').length, 0);
-    eq(Search.buildUrls(null).length, 0);
-  });
-
   const RSS_OK =
     '<?xml version="1.0"?><rss version="2.0"><channel><title>必应：测试</title>' +
     '<item><title>第一篇 &amp; 测试</title><link>https://a.example.com/x</link>' +

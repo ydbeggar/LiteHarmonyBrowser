@@ -5,13 +5,7 @@
 > Liquid Glass 视觉语言（黑底 + 半透明玻璃层 + 1px 高光边 + `#0091FF` tint，rgba 带实色回退）；
 > 取消内置 DeepSeek API Key（首次进入增强搜索必须手输并保存，清除后回 setup）；
 > 内存/稳定性：sway 46ms、load meter 500ms、reader 普通阅读不再重复写 pageText、解析与网络回调 try/catch 兜底。
-> 产物：HAP 187,926 B / APP 179,031 B。详见 `docs/v1.2.0.r.md`。
->
-> **同日热修（搜索）**：真机「网页搜索」报「无法搜索」。实测 `www/global.bing.com` 的 RSS 均 301/302 到
-> `cn.bing.com`，而 `@system.fetch` 不保证跟随 3xx（旧代码把 3xx 页当内容 → 解析 error → unreachable）。
-> 修：`net.fetchText` 支持 3xx 手动跟随（headers.location / Object moved href）+ `noRange`/`accept` 选项；
-> `Search.buildUrls` 三入口（cn→www→global）串行回退；search/ai/novel 三页接入；失败页显示 `http-xxx`。
-> 冒烟 149/149；详见 `docs/v1.2.0.r.md` 第八节。
+> 产物：HAP 182,347 B（-44.7%）/ APP 173,426 B。详见 `docs/v1.2.0.r.md`。
 
 > 本文件记录开发主线状态，**最后更新 2026-11-26**；当前主版本 **v1.1.2（1102）**（v1.1.1 基础上新增 DeepSeek 增强搜索、RSS 新闻、BIN-only 产物与文件 API 加固；v1.0.4/1.0.5 已弃用）。
 > 2026-11-26 恢复档案（会话丢失后重建，含完整证据索引）：内部维护，不随仓库发布。
