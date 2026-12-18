@@ -50,9 +50,9 @@
   height: 48px;
   left: 28px;
   top: 24px;
-  font-size: 38px;
+  font-size: 36px;
   line-height: 48px;
-  color: #FFFFFF;
+  color: #2D6CFF;
   text-overflow: ellipsis;
 }
 
@@ -84,7 +84,7 @@
   height: 100px;
   left: 0px;
   top: 8px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
   border-radius: 50px;
 }
 
@@ -95,7 +95,7 @@
   left: 12px;
   top: 14px;
   border-radius: 36px;
-  background-color: #2A2A2D; background-color: rgba(255,255,255,0.22); border-width: 1px; border-color: #44444A; border-color: rgba(255,255,255,0.30);
+  background-color: #3A3A3C;
 }
 
 .cap-img {
@@ -108,15 +108,15 @@
 /* 主标题：32px 大字 + 5px 字距，在「图标右侧空余面积」（84..376，中心 x=230）中居中，
    文本盒 88..372 两侧各留 4px 对称留白（v2.8 图标加大后同步校准） */
 .cap-txt {
-  width: 264px;
+  width: 284px;
   height: 40px;
-  left: 96px;
-  top: 32px;
-  font-size: 30px;
-  letter-spacing: 0px;
-  line-height: 38px;
+  left: 88px;
+  top: 30px;
+  font-size: 32px;
+  letter-spacing: 5px;
+  line-height: 40px;
   color: #FFFFFF;
-  text-align: left;
+  text-align: center;
   text-overflow: ellipsis;
 }
 
@@ -133,14 +133,14 @@
 }
 
 .about-title {
-  width: 352px;
-  height: 48px;
-  left: 28px;
+  width: 376px;
+  height: 42px;
+  left: 16px;
   top: 24px;
-  font-size: 38px;
-  line-height: 48px;
+  font-size: 30px;
+  line-height: 42px;
   color: #FFFFFF;
-  text-align: left;
+  text-align: center;
 }
 
 /* 关于/信息页顶部渐隐帘（v3.8 补齐）：与主页同款贴图，实心端贴「关于」标题
@@ -177,29 +177,29 @@
   left: 0px;
   top: 8px;
   border-radius: 50px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
 }
 
 .card-label {
-  width: 324px;
-  height: 30px;
-  left: 26px;
-  top: 18px;
-  font-size: 24px;
-  line-height: 30px;
-  color: #B3B3B8;
-  text-align: left;
+  width: 376px;
+  height: 34px;
+  left: 0px;
+  top: 20px;
+  font-size: 26px;
+  line-height: 34px;
+  color: #FFFFFF;
+  text-align: center;
 }
 
 .card-value {
-  width: 324px;
-  height: 38px;
-  left: 26px;
-  top: 50px;
-  font-size: 28px;
-  line-height: 38px;
-  color: #FFFFFF;
-  text-align: left;
+  width: 376px;
+  height: 26px;
+  left: 0px;
+  top: 56px;
+  font-size: 18px;
+  line-height: 26px;
+  color: #8E8E93;
+  text-align: center;
   text-overflow: ellipsis;
 }
 
@@ -208,11 +208,7 @@
    v1.0 修复垂直居中：文本盒 40px 行高 40px、top=(100-40)/2=30——
    line-height=100 的方案在真机上只有水平居中（行盒按字体度量偏上）。 */
 .clear-card {
-  background-color: #2B1315;
-  background-color: rgba(255,66,69,0.14);
-  border-width: 1px;
-  border-color: #5A2A2C;
-  border-color: rgba(255,66,69,0.34);
+  background-color: #3A3A3C;
 }
 
 .clear-label {
@@ -248,22 +244,237 @@
   width: 20px;
   height: 10px;
   border-radius: 5px;
-  background-color: #3CD3FE;
+  background-color: #64B5FF;
 }
 
 .pg-dot {
   width: 10px;
   height: 10px;
   border-radius: 5px;
-  background-color: #5C5C63;
+  background-color: #4A4A4C;
 }
 
 .pg-gap {
   margin-left: 8px;
 }
 
-/* 方屏固定画布（408×480）：子节点几何沿用绝对坐标与 g 绑定 */
+/* ================= 圆屏独立布局（466×466，g.round = true） =================
+   方屏布局类一律保持原样，这里只新增 .rd-* 与 .fit-root。
+   日期/坐标依据：466 圆屏内容列 340px（x 63..403 的中轴 233，列表 left 63 居中），
+   顶部/底部各 110px 弧形遮罩压住列表滚动边缘，指示器叠在遮罩之上。 */
+
+/* 方屏固定画布：仅包一层，子节点几何沿用原有绝对坐标与绑定 */
+.boot {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+}
+
 .fit-root {
   width: 408px;
   height: 480px;
+}
+
+.rd-home {
+  width: 466px;
+  height: 466px;
+}
+
+.rd-swiper {
+  width: 466px;
+  height: 466px;
+}
+
+.rd-page {
+  width: 466px;
+  height: 466px;
+  background-color: #000000;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 每页内部再包一层 stack：列表与上下遮罩同属页内图层，
+   避免部分固件把 swiper 原生内容画在同级遮罩之上导致底部渐变消失。 */
+.rd-page-stack {
+  width: 466px;
+  height: 466px;
+}
+
+.rd-list {
+  width: 340px;
+  height: 466px;
+  left: 63px;
+  top: 0px;
+  background-color: #000000;
+}
+
+.rd-spacer-item {
+  width: 340px;
+  height: 100px;
+}
+
+.rd-spacer {
+  width: 340px;
+  height: 100px;
+}
+
+.rd-title-item {
+  width: 340px;
+  height: 76px;
+}
+
+.rd-title {
+  width: 340px;
+  height: 76px;
+  font-size: 28px;
+  line-height: 76px;
+  color: #2D6CFF;
+  text-align: center;
+}
+
+.rd-mi {
+  width: 340px;
+  height: 100px;
+}
+
+.rd-cap {
+  width: 340px;
+  height: 92px;
+  left: 0px;
+  top: 4px;
+  background-color: #1C1C1E;
+  border-radius: 46px;
+}
+
+.rd-cap-ico {
+  width: 64px;
+  height: 64px;
+  left: 14px;
+  top: 14px;
+  border-radius: 32px;
+  background-color: #3A3A3C;
+}
+
+.rd-cap-img {
+  width: 44px;
+  height: 44px;
+  left: 10px;
+  top: 10px;
+}
+
+.rd-cap-txt {
+  width: 236px;
+  height: 36px;
+  left: 86px;
+  top: 28px;
+  font-size: 28px;
+  line-height: 36px;
+  color: #FFFFFF;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.rd-tail-item {
+  width: 340px;
+  height: 120px;
+}
+
+.rd-tail {
+  width: 340px;
+  height: 120px;
+}
+
+.rd-card-item {
+  width: 340px;
+  height: 100px;
+}
+
+.rd-card {
+  width: 340px;
+  height: 92px;
+  left: 0px;
+  top: 4px;
+  background-color: #1C1C1E;
+  border-radius: 46px;
+}
+
+.rd-card-label {
+  width: 340px;
+  height: 30px;
+  left: 0px;
+  top: 16px;
+  font-size: 23px;
+  line-height: 30px;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.rd-card-value {
+  width: 340px;
+  height: 24px;
+  left: 0px;
+  top: 50px;
+  font-size: 17px;
+  line-height: 24px;
+  color: #8E8E93;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.rd-clear-card {
+  background-color: #3A3A3C;
+}
+
+.rd-clear-label {
+  width: 340px;
+  height: 36px;
+  left: 0px;
+  top: 28px;
+  font-size: 26px;
+  line-height: 36px;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+/* 上下弧形遮罩：466×110 黑色 alpha 渐变 + 圆形裁切，压住列表滚动两端 */
+.rd-mask-top {
+  width: 466px;
+  height: 110px;
+  left: 0px;
+  top: 0px;
+}
+
+.rd-mask-bottom {
+  width: 466px;
+  height: 110px;
+  left: 0px;
+  top: 356px;
+}
+
+/* 指示器必须排在遮罩之后渲染，才能显示在底部遮罩之上 */
+.rd-page-break {
+  width: 38px;
+  height: 10px;
+  left: 214px;
+  top: 414px;
+  border-radius: 5px;
+  flex-direction: row;
+}
+
+.rd-pg-pill {
+  width: 20px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #64B5FF;
+}
+
+.rd-pg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #4A4A4C;
+}
+
+.rd-pg-gap {
+  margin-left: 8px;
 }

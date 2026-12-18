@@ -12,7 +12,7 @@
  * 每次 setData 只改一个绑定值，加载态子树很小（≤10 节点），开销有界。
  */
 var PERIOD = 1200; /* 一整循环 1.2s：左 → 右 → 左 */
-var TICK = 46; /* v1.2.0.r：32→46ms（≈21fps），降低加载态 setData 频次与重绘压力 */
+var TICK = 32; /* 与 fade.js 步进一致（真机验证过的 cadence） */
 var BASE = 18; /* sway 盒在 72px 容器内的居中 left */
 var AMP = 8; /* 左右幅度 ±8px */
 
@@ -28,10 +28,7 @@ function start(vm) {
     var phase = (Date.now() - vm.__swayT0) % PERIOD;
     /* 余弦往复：0→π 去程（左→右），π→2π 回程，全程连续可导 */
     var x = -AMP * Math.cos((2 * Math.PI * phase) / PERIOD);
-    var next = BASE + Math.round(x);
-    if (vm.swayLeft !== next) {
-      vm.swayLeft = next;
-    }
+    vm.swayLeft = BASE + Math.round(x);
   }, TICK);
 }
 

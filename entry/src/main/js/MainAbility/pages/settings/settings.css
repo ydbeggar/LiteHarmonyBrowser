@@ -35,7 +35,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
 }
 
 /* 返回钮图标（v3.8）：chevron PNG 42px 居中——28px 文字字形偏小且与圆底不居中 */
@@ -46,9 +46,9 @@
 
 .hdr-title {
   width: 248px;
-  height: 36px;
-  font-size: 30px;
-  line-height: 36px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 32px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -63,9 +63,9 @@
 .sec-label {
   width: 376px;
   height: 28px;
-  font-size: 20px;
+  font-size: 17px;
   line-height: 28px;
-  color: #B3B3B8;
+  color: #8E8E93;
 }
 
 .opt-row {
@@ -92,7 +92,7 @@
 .opt-txt {
   width: 84px;
   height: 26px;
-  font-size: 22px;
+  font-size: 18px;
   line-height: 26px;
   text-align: center;
 }
@@ -133,7 +133,7 @@
   height: 72px;
   margin-top: 8px;
   border-radius: 28px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
   padding-left: 20px;
   padding-right: 20px;
   padding-top: 12px;
@@ -149,8 +149,8 @@
   width: 376px;
   height: 20px;
   margin-top: 8px;
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   text-align: center;
-  color: #B3B3B8;
+  color: #8E8E93;
 }

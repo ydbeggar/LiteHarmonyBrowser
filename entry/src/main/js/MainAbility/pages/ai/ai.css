@@ -36,7 +36,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 24px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
 }
 
 .hdr-btn-flat {
@@ -55,9 +55,9 @@
 
 .hdr-title {
   width: 200px;
-  height: 36px;
+  height: 32px;
   font-size: 30px;
-  line-height: 36px;
+  line-height: 32px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -67,7 +67,7 @@
   height: 26px;
   font-size: 17px;
   line-height: 26px;
-  color: #3CD3FE;
+  color: #64B5FF;
   text-align: center;
 }
 
@@ -88,16 +88,16 @@
   width: 376px;
   top: 48px;
   height: 76px;
-  font-size: 20px;
+  font-size: 17px;
   line-height: 22px;
-  color: #B3B3B8;
+  color: #8E8E93;
 }
 
 .key-input {
   width: 376px;
   top: 136px;
   height: 56px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
   border-radius: 28px;
   font-size: 18px;
   color: #FFFFFF;
@@ -109,17 +109,17 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
 }
 
 .primary {
-  background-color: #0091FF;
+  background-color: #2D6CFF;
 }
 
 .btn-txt {
   width: 260px;
   height: 28px;
-  font-size: 24px;
+  font-size: 21px;
   line-height: 28px;
   color: #FFFFFF;
   text-align: center;
@@ -134,18 +134,18 @@
   width: 376px;
   top: 276px;
   height: 24px;
-  font-size: 18px;
+  font-size: 15px;
   line-height: 24px;
-  color: #B3B3B8;
+  color: #8E8E93;
 }
 
 .setup-error {
   width: 376px;
   top: 306px;
   height: 40px;
-  font-size: 18px;
+  font-size: 15px;
   line-height: 20px;
-  color: #FF4245;
+  color: #FF453A;
 }
 
 .link-row {
@@ -159,9 +159,9 @@
 .link-txt {
   width: 300px;
   height: 26px;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 26px;
-  color: #3CD3FE;
+  color: #64B5FF;
   text-align: center;
 }
 
@@ -178,7 +178,7 @@
 .bar-input {
   width: 190px;
   height: 56px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
   border-radius: 28px;
   font-size: 18px;
   color: #FFFFFF;
@@ -192,7 +192,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #0091FF;
+  background-color: #2D6CFF;
 }
 
 .bar-btn-txt {
@@ -230,7 +230,7 @@
 
 .item-inner {
   width: 376px;
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
   border-radius: 24px;
 }
 
@@ -251,7 +251,7 @@
   height: 18px;
   font-size: 14px;
   line-height: 18px;
-  color: #B3B3B8;
+  color: #8E8E93;
 }
 
 .item-sum {
@@ -261,7 +261,7 @@
   height: 16px;
   font-size: 14px;
   line-height: 16px;
-  color: #3CD3FE;
+  color: #64B5FF;
 }
 
 .state {
@@ -275,7 +275,7 @@
 .state-title {
   width: 340px;
   height: 36px;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 36px;
   color: #FFFFFF;
   text-align: center;
@@ -284,9 +284,9 @@
 .state-sub {
   width: 340px;
   height: 28px;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 28px;
-  color: #B3B3B8;
+  color: #8E8E93;
   text-align: center;
 }
 
@@ -297,11 +297,11 @@
   justify-content: center;
   align-items: center;
   border-radius: 24px;
-  background-color: #0091FF;
+  background-color: #2D6CFF;
 }
 
 .state-btn-ghost {
-  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
+  background-color: #1C1C1E;
 }
 
 .state-btn-txt {

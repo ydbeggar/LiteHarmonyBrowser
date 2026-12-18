@@ -31,7 +31,7 @@ function classify(code) {
 
 function checkNetwork(ok) {
   var done = false;
-  /* 慢速档（API<24 老方表）网络类型查询也可能慢，给 3s；
+  /* 慢速机型（圆屏 GT / 老 API）网络类型查询也可能慢，给 3s；
      FIT5 Pro 维持 1.5s，避免无谓拉长首屏。 */
   var guardMs = Layout.net().slow ? 3000 : 1500;
   var guard = setTimeout(function () {
@@ -73,7 +73,7 @@ function checkNetwork(ok) {
  * @param {{onSuccess:function,onFail:function}} cb
  * @param {{maxChars:number,timeoutMs:number}=} opts
  *        maxChars 默认按当前设备档位（Layout.net().maxResp）；
- *        timeoutMs 默认按当前设备档位（FIT 20s / 慢速档 60s）。
+ *        timeoutMs 默认按当前设备档位（FIT 20s / GT 45s / API<24 老机型 60s）。
  */
 function fetchText(url, cb, opts) {
   var callbacks = cb || {};
@@ -112,14 +112,7 @@ function fetchText(url, cb, opts) {
       timer = 0;
     }
     if (typeof callbacks.onSuccess === 'function') {
-      try {
-        callbacks.onSuccess(text);
-      } catch (parseErr) {
-        /* v1.2.0.r：上游回调（解析/渲染）异常不冒泡为全局崩溃，转为可读失败态 */
-        if (typeof callbacks.onFail === 'function') {
-          callbacks.onFail('unsupported');
-        }
-      }
+      callbacks.onSuccess(text);
     }
   }
 
@@ -246,14 +239,7 @@ function request(url, cb, opts) {
       timer = 0;
     }
     if (typeof callbacks.onSuccess === 'function') {
-      try {
-        callbacks.onSuccess(text);
-      } catch (parseErr) {
-        /* v1.2.0.r：上游回调（解析/渲染）异常不冒泡为全局崩溃，转为可读失败态 */
-        if (typeof callbacks.onFail === 'function') {
-          callbacks.onFail('unsupported');
-        }
-      }
+      callbacks.onSuccess(text);
     }
   }
 
@@ -281,7 +267,7 @@ function request(url, cb, opts) {
         header['Accept'] = 'application/json,text/plain,*/*';
       }
       if (!header['User-Agent']) {
-        header['User-Agent'] = 'LiteHarmonyBrowser/1.2.0.r';
+        header['User-Agent'] = 'LiteHarmonyBrowser/1.1.5';
       }
       fetch.fetch({
         url: url,

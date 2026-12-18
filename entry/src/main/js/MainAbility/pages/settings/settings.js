@@ -12,10 +12,10 @@ var READER_PAGE = 'pages/reader/reader';
 var PREVIEW = '抬腕读一篇文章，字号与行距会立即生效。调整之后，阅读页会重新分页，并停在原来的内容附近。';
 
 /* 选中态 = 青绿实心胶囊（华为创新研究强调色）；未选中 = 玻璃胶囊 */
-var ON_BG = '#0091FF';
-var OFF_BG = '#151517';
+var ON_BG = '#2D6CFF';
+var OFF_BG = '#1C1C1E';
 var ON_FG = '#FFFFFF';
-var OFF_FG = '#9A9AA0';
+var OFF_FG = '#8E8E93';
 
 function pick(current, value) {
   return current === value ? ON_BG : OFF_BG;
@@ -27,15 +27,15 @@ function pickFg(current, value) {
 
 export default {
   data: {
-    f0Bg: '#151517', f0Fg: '#9A9AA0',
-    f1Bg: '#151517', f1Fg: '#9A9AA0',
-    f2Bg: '#151517', f2Fg: '#9A9AA0',
-    f3Bg: '#151517', f3Fg: '#9A9AA0',
-    l0Bg: '#151517', l0Fg: '#9A9AA0',
-    l1Bg: '#151517', l1Fg: '#9A9AA0',
-    l2Bg: '#151517', l2Fg: '#9A9AA0',
-    kOnBg: '#151517', kOnFg: '#9A9AA0',
-    kOffBg: '#151517', kOffFg: '#9A9AA0',
+    f0Bg: '#1C1C1E', f0Fg: '#8E8E93',
+    f1Bg: '#1C1C1E', f1Fg: '#8E8E93',
+    f2Bg: '#1C1C1E', f2Fg: '#8E8E93',
+    f3Bg: '#1C1C1E', f3Fg: '#8E8E93',
+    l0Bg: '#1C1C1E', l0Fg: '#8E8E93',
+    l1Bg: '#1C1C1E', l1Fg: '#8E8E93',
+    l2Bg: '#1C1C1E', l2Fg: '#8E8E93',
+    kOnBg: '#1C1C1E', kOnFg: '#8E8E93',
+    kOffBg: '#1C1C1E', kOffFg: '#8E8E93',
     fontSizePx: 24,
     lineHeightPx: 37,
     previewText: PREVIEW,

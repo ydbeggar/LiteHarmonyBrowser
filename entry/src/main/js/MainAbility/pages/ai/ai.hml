@@ -11,7 +11,7 @@
 
         <stack class="setup" style="left: {{g.listX}}px; top: {{g.listY}}px; height: {{g.listH}}px;">
             <text class="setup-title">启用 DeepSeek 增强搜索</text>
-            <text class="setup-hint">首次使用需手动输入 DeepSeek API Key 并保存。键盘没有“-”也没关系：直接输入 sk 后面的内容，保存时自动补 sk-；Key 只保存在本机。</text>
+            <text class="setup-hint">需要 DeepSeek API Key。键盘没有“-”也没关系：直接输入 sk 后面的内容，保存时自动补 sk-；Key 只保存在本地。</text>
             <input class="key-input" type="text" placeholder="输入 sk 后面的内容（无需 -）" onchange="onKeyChange" />
             <div class="btn primary setup-btn" onclick="onSaveKey">
                 <text class="btn-txt">保存并启用</text>

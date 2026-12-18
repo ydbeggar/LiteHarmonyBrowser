@@ -1,32 +1,27 @@
 # 轻鸿浏览器（LiteHarmonyBrowser）
 
 > 运行在华为 Lite Wearable 手表上的纯 JS 文本浏览器 / 小说阅读器。
-> 当前版本：**1.2.0.r（versionCode 1200）** ｜ 工具链 DevEco Studio 26.0.1 / SDK 26.0.1 ｜ 包名：`com.example.litewearbrowser`
-> 目标设备：**仅 HUAWEI WATCH FIT 5 Pro（408×480 方屏 rect）**。v1.2.0.r 起剔除全部圆屏（GT 466×466）代码与资源，`distroFilter` 收窄为 `rect / 408*480`，只推方表。
+> 当前版本：**1.1.5（versionCode 1105）** ｜ 工具链 DevEco Studio 26.0.1 / SDK 26.0.1 ｜ 包名：`com.example.litewearbrowser`
+> 目标设备：HUAWEI WATCH FIT 5 Pro（408×480 方屏）+ GT 系列（466×466 圆屏）
 
 ## 一、这是什么
 
 - 输入网址或关键词抓取网页正文，按手表屏幕自动分页阅读。
 - 支持书签、历史、离线网页、字号/行距、屏幕常亮。
 - 支持小说搜索：输入书名 → 必应 RSS → 自动打开第一条结果。
-- **增强搜索**：手动保存 DeepSeek API Key（本地持久化）→ Search 找网页 → Fetch 抓取全文 → 纯文本阅读。
-  - **v1.2.0.r：彻底取消内置/默认 API Key**（源码、包体、日志均不含 Key）。首次进入增强搜索必须由用户在手表上手动输入并保存；清除后回到设置视图。
+- **v1.1.2 新增增强搜索**：手动保存 DeepSeek API Key（本地持久化）→ Search 找网页 → Fetch 抓取全文 → 纯文本阅读；Key 不写死、不进日志、不进 Git。
 - **Key 输入兼容**：系统安全键盘没有 `-` 时，直接输入 `sk` 后面的内容即可，保存时自动补 `sk-`。
-- **RSS 新闻**：5 个公共 RSS 源，列表/频道/详情三视图，支持阅读原文。
-- **v1.2.0.r 视觉：Liquid Glass 设计语言**（watchOS 风格）。黑底 + 半透明玻璃层（`rgba` 白 9.5%/16%/22% 三档）+ 1px 高光描边 + 大圆角胶囊；tint 蓝 `#0091FF`、语义色 Green `#30D158` / Red `#FF4245`。lite 不支持模糊/阴影/渐变，玻璃感用「半透明层叠 + 高光边 + 8/16/22 明度分层」近似（带 6 位实色回退声明）。
+- **v1.1.2 新增 RSS 新闻**：5 个公共 RSS 源，列表/频道/详情三视图，支持阅读原文。
 - 无 WebView，全部由 `@system.fetch` + 自研 HTML/RSS 解析 + 分页渲染实现。
 - 最终 HAP 为 **BIN-only**：页面图片和应用图标均为 `.bin`，安装包内 0 个 PNG（源文件开发阶段仍保留 PNG）。
-- 打包**不含 `.bc` 字节码**：运行时直接解析同名 `.js`。
-- **v1.2.0.r 体积**：剔除 9 个圆屏页面与全部圆屏分支后，HAP 329,816 → **182,347 B（-44.7%）**，`.app` 173,426 B。
-- **平台版本**：`compatibleSdkVersion = targetSdkVersion = 6.1.0(23)`，即最低要求 HarmonyOS 6.1.0 / API 23。
+- 打包**不含 `.bc` 字节码**：运行时直接解析同名 `.js`，HAP 526,880 → 329,816 B（-37.4%），真机验证正常。
+- **平台版本**：`compatibleSdkVersion = targetSdkVersion = 6.1.0(23)`，即最低要求 HarmonyOS 6.1.0 / API 23（v1.1.3 起；v1.1.2 及更早为兼容 API 10 / 目标 API 12）。
 
 ## 二、下载
 
-每个版本的**未签名 `.app`** 可在仓库的 [Releases](https://github.com/ydbeggar/LiteHarmonyBrowser/releases) 页面下载。由于 GitHub 不允许直接上传 `.app` 扩展名，附件以 zip 封装，解压后得到同名 `.app`。
+每个版本的**未签名 `.app`** 可在仓库的 [Releases](https://github.com/ydbeggar/LiteHarmonyBrowser/releases) 页面下载。由于 GitHub 不允许直接上传 `.app` 扩展名，附件以 zip 封装，文件名形如 `LiteHarmonyBrowser-v1.1.2-unsigned-final.app.zip`，解压后得到同名 `.app`。
 
-当前最新 **v1.2.0.r**：`LiteHarmonyBrowser-v1.2.0.r-unsigned-final.app`，173,426 B，
-SHA256 `76132D3F5D3B21EB746BDDCEF19194E83C86F26556575BE6588D97B49813E6F7`；
-同名 `.hap` 182,347 B，SHA256 `B2ACDA367AB11C9901454D9AB3506BE8D95A152FF1B39FDD1F5ED71822AD785F`。
+当前最新 v1.1.4：解压后 `.app` 319,162 B，SHA256 `959AFD53361A382B5418EFA67FF863FA2D23B7627BFA92FBD710F847439A66CC`。
 
 未签名包需使用 DevEco Studio 配置本机签名后再安装或上架；仓库内 `dist/unsigned/` 同时保留了历史未签名 `.hap` / `.app`。
 
@@ -50,7 +45,7 @@ tools\build.cmd            # 推荐：自动绕过执行策略限制（内部用
 pwsh -ExecutionPolicy Bypass -File tools\build.ps1   # 等价写法
 ```
 
-流程：冒烟测试（148 条）→ hvigor release 构建 → `pack-app.ps1` 打包到 `dist/unsigned/`（默认剔除 `.bc` 字节码，`-KeepBytecode` 可保留）→ `verify-build.ps1` 检查 0 PNG、0 `.bc`、方屏 10 页齐全、无 `pages/round` 残留、页面 JS <112KB。
+流程：冒烟测试（147 条）→ hvigor release 构建 → `pack-app.ps1` 打包到 `dist/unsigned/`（默认剔除 `.bc` 字节码，`-KeepBytecode` 可保留）→ `verify-build.ps1` 检查 0 PNG、0 `.bc`、双端页面齐全、页面 JS <112KB。
 
 > **执行策略**：本机 PowerShell 默认 `Restricted`，直接 `pwsh -File tools\build.ps1` 会被拒绝（"脚本未进行数字签名"）。`build.cmd` 已带 `-ExecutionPolicy Bypass`，不需要改系统策略。
 
@@ -78,8 +73,9 @@ pwsh -ExecutionPolicy Bypass -File tools\build.ps1   # 等价写法
 ### 关于产物哈希
 
 - **同机可复现**：清理 `entry/build` 后重新构建，两次得到的 HAP 字节一致。
-- **跨机不保证一致**：hvigor 给每个 JS 模块分配的 webpack 模块 ID 由文件枚举顺序决定，换机器后 ID 会重编号（页面 JS 各差几字节）。已验证页面 JS 在"数字归一化"后完全一致，属**语义等价**，功能无差异。
+- **跨机不保证一致**：hvigor 给每个 JS 模块分配的 webpack 模块 ID 由文件枚举顺序决定，换机器后 ID 会重编号（页面 JS 各差几字节，整包约差 46 B）。已验证 20 个页面 JS 在"数字归一化"后与发布版完全一致，属**语义等价**，功能无差异。
 - 因此 `README` / 交付包里记录的 SHA256 只用于**同一台机器**的回归比对；跨机请比对条目数、`.bc`/PNG 数量与冒烟通过数。
+
 
 ## 五、Git 使用
 
@@ -167,7 +163,7 @@ git checkout main       # 回到最新主线
 ## 七、更多文档
 
 - `docs/HANDOVER.md`：完整开发史与关键坑
-- `docs/v1.2.0.r.md`：v1.2.0.r 变更记录与 Liquid Glass 设计规范
-- `docs/design-v2.md`：视觉/动效设计（v3.x 版本，已被 v1.2.0.r 玻璃语言覆盖部分）
+- `docs/design-v2.md`：视觉/动效设计
 - `docs/device-fit5pro.md`：FIT5 Pro 实测性能
 - `docs/install.md`：安装、签名与排错
+

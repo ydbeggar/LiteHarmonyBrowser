@@ -16,6 +16,7 @@
 import router from '@system.router';
 import storage from '@system.storage';
 import Fs from './fsutil.js';
+import Layout from './layout.js';
 
 var HOME = 'pages/index/index';
 var KEY_PARAMS = 'lwb_route_params';
@@ -67,6 +68,23 @@ function parse(text) {
   }
 }
 
+/**
+ * 圆屏专用页映射（v1.0.7）：
+ * 页面 JS 里仍写 pages/reader/reader 这类逻辑地址；检测到圆屏后
+ * 自动改走 pages/round/reader/reader。首页固定为 pages/index/index，
+ * 由首页内部的 if 分支渲染圆屏布局，不做重定向。
+ */
+function targetUri(uri) {
+  var text = uri ? String(uri) : '';
+  if (!text || text === HOME || text.indexOf('pages/round/') === 0) {
+    return text;
+  }
+  if (Layout.isRound() && text.indexOf('pages/') === 0) {
+    return 'pages/round/' + text.substring(6);
+  }
+  return text;
+}
+
 /** 跳转到 uri，并携带本次跳转的参数。 */
 function go(uri, params) {
   var text = '';
@@ -89,7 +107,7 @@ function go(uri, params) {
       return;
     }
     jumped = true;
-    router.replace({ uri: uri });
+    router.replace({ uri: targetUri(uri) });
   }
   /* 主通道：文件（无 128 字节限制），经全局串行队列（v3.7）。
      写失败时清掉旧文件，避免目标页读到旧参数。 */
@@ -253,6 +271,7 @@ function goHome() {
 export default {
   HOME: HOME,
   go: go,
+  _targetUri: targetUri,
   takeSync: takeSync,
   takeAsync: takeAsync,
   setCurrent: setCurrent,

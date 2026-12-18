@@ -237,7 +237,7 @@ export default {
     var s = String(text || '');
     var lines = s.split('\n');
     var out = [];
-    var charsPerLine = 21;
+    var charsPerLine = this.g && this.g.round ? 18 : 21;
     var total = 0;
     for (var i = 0; i < lines.length; i += 1) {
       var t = String(lines[i] || '').trim();
