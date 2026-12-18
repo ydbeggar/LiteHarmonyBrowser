@@ -21,8 +21,8 @@ export default {
     hasPrevPage: false,
     hasNextPage: false,
     pageLabel: '',
-    prevColor: '#4A4A4C',
-    nextColor: '#4A4A4C',
+    prevColor: '#5C5C63',
+    nextColor: '#5C5C63',
     links: [],
     g: Layout.page('links')
   },
@@ -115,8 +115,8 @@ export default {
     this.hasPager = win.pageCount > 1;
     this.hasPrevPage = win.hasPrev;
     this.hasNextPage = win.hasNext;
-    this.prevColor = win.hasPrev ? '#64B5FF' : '#4A4A4C';
-    this.nextColor = win.hasNext ? '#64B5FF' : '#4A4A4C';
+    this.prevColor = win.hasPrev ? '#3CD3FE' : '#5C5C63';
+    this.nextColor = win.hasNext ? '#3CD3FE' : '#5C5C63';
     this.hasLinks = win.count > 0;
     this.countLabel = win.count > 0 ? '共 ' + win.count + ' 条' : '0';
     Fade.fadeIn(this);

@@ -50,7 +50,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 /* 列表视图右侧占位钮：隐形（保持标题居中） */
@@ -66,9 +66,9 @@
 
 .hdr-title {
   width: 248px;
-  height: 32px;
-  font-size: 22px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -91,8 +91,8 @@
   height: 56px;
   left: 0px;
   top: 0px;
-  font-size: 21px;
-  line-height: 30px;
+  font-size: 26px;
+  line-height: 34px;
   color: #FFFFFF;
   text-overflow: ellipsis;
 }
@@ -104,7 +104,7 @@
   top: 58px;
   font-size: 15px;
   line-height: 24px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-overflow: ellipsis;
 }
 
@@ -114,7 +114,7 @@
   height: 172px;
   left: 0px;
   top: 84px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 20px;
 }
 
@@ -128,10 +128,11 @@
   width: 348px;
   margin-left: 14px;
   margin-top: 10px;
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 20px;
+  line-height: 28px;
   color: #FFFFFF;
   text-overflow: clip;
+  height: 30px;
 }
 
 .d-url {
@@ -141,7 +142,7 @@
   top: 262px;
   font-size: 13px;
   line-height: 22px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-overflow: ellipsis;
 }
 
@@ -162,17 +163,17 @@
   justify-content: center;
   align-items: center;
   border-radius: 28px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .primary {
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .btn-txt {
   width: 172px;
   height: 28px;
-  font-size: 20px;
+  font-size: 24px;
   line-height: 28px;
   text-align: center;
   color: #FFFFFF;
@@ -201,8 +202,8 @@
   height: 56px;
   font-size: 20px;
   color: #FFFFFF;
-  placeholder-color: #8E8E93;
-  background-color: #1C1C1E;
+  placeholder-color: #B3B3B8;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-width: 0px;
   border-radius: 28px;
   padding-left: 20px;
@@ -212,7 +213,7 @@
 .bar-btn {
   width: 112px;
   height: 56px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
   border-radius: 28px;
   flex-direction: column;
   justify-content: center;
@@ -249,9 +250,9 @@
 
 .state-title {
   width: 344px;
-  height: 32px;
-  font-size: 21px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 28px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -259,9 +260,9 @@
 .state-sub {
   width: 344px;
   height: 44px;
-  font-size: 15px;
-  line-height: 22px;
-  color: #8E8E93;
+  font-size: 18px;
+  line-height: 24px;
+  color: #B3B3B8;
   text-align: center;
   margin-top: 8px;
 }
@@ -307,7 +308,7 @@
   height: 84px;
   left: 0px;
   top: 2px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 42px;
 }
 
@@ -329,7 +330,7 @@
   top: 46px;
   font-size: 14px;
   line-height: 22px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-overflow: ellipsis;
 }
 
@@ -341,7 +342,7 @@
   font-size: 28px;
   line-height: 36px;
   text-align: center;
-  color: #64B5FF;
+  color: #3CD3FE;
 }
 
 /* 失败态操作行 */
@@ -360,13 +361,13 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
   margin-left: 6px;
   margin-right: 6px;
 }
 
 .ghost {
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .act-txt {

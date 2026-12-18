@@ -152,11 +152,16 @@ export default {
   onClearKey() {
     var that = this;
     Aicfg.clear(function () {
-      /* 清除自填 Key 后回退默认 Key，刷新界面（默认仍可用） */
+      /* v1.2.0.r：清除后回到「首次设置」视图（无内置 Key，需重新输入） */
+      that._key = '';
+      that._keyInput = '';
+      that.keyConfigured = false;
+      that.keyMasked = '未设置';
       that.hasResults = false;
       that.items = [];
       that.isFailed = false;
-      that.applyConfig();
+      that.isSetup = true;
+      that.isSearch = false;
     });
   },
 

@@ -1,9 +1,11 @@
 /**
- * 增强搜索本地配置（v1.1.2）。
+ * 增强搜索本地配置（v1.2.0.r）。
  *
- * API Key 持久保存在手表 @system.storage：
+ * v1.2.0.r 起彻底取消内置/默认 DeepSeek API Key：源码、包体、日志中
+ * 都不含任何 Key。首次使用增强搜索必须由用户在手表上手动输入并保存，
+ * 之后持久化在手表本地 @system.storage：
  * - key: lwb_ai_key（DeepSeek API Key，单值 <128B）
- * - key: lwb_ai_on（'1' / '0'，是否启用）
+ * - key: lwb_ai_on（'1' / '0'，是否已启用）
  *
  * 不在源码中写死 Key，不写日志，不进入 Git。
  */
@@ -13,9 +15,6 @@ var KEY_API = 'lwb_ai_key';
 var KEY_ON = 'lwb_ai_on';
 var MAX_KEY_LEN = 120;
 var MIN_KEY_LEN = 10;
-/* v1.1.3 默认 API Key（为爱发电）：未自填 Key 的用户直接用它，免注册即可用增强搜索。
-   用户自填 Key 后覆盖默认；清除自填 Key 则回退到默认。 */
-var DEFAULT_KEY = 'sk-8b3ef5b6fd964ea5bcb8fd8fac457fea';
 
 /**
  * 把用户输入规范成 DeepSeek Key。
@@ -133,14 +132,14 @@ function load(cb) {
   getValue(KEY_API, function (key) {
     getValue(KEY_ON, function (on) {
       var saved = normalizeKey(key);
-      /* 未自填 Key → 用默认 Key（为爱发电，免注册即可用增强搜索） */
-      var k = saved || DEFAULT_KEY;
-      var hasKey = k.length >= MIN_KEY_LEN;
+      /* v1.2.0.r：无任何默认 Key。只有用户手动保存过合法 Key 才启用；
+         否则 enabled=false → 页面进入「首次设置 Key」视图。 */
+      var hasKey = saved.length >= MIN_KEY_LEN && saved.length <= MAX_KEY_LEN;
+      var onFlag = String(on || '') === '1';
       if (typeof cb === 'function') {
         cb({
-          key: k,
-          isDefault: !saved,
-          enabled: hasKey,
+          key: saved,
+          enabled: hasKey && onFlag,
           hasKey: hasKey
         });
       }
@@ -180,9 +179,9 @@ function setEnabled(enabled, cb) {
 }
 
 function clear(cb) {
-  /* 清除自填 Key → 回退到默认 Key（增强搜索仍可用） */
+  /* v1.2.0.r：无内置默认 Key；清除后回到「未设置」状态，需重新输入才能用增强搜索 */
   setValue(KEY_API, '', function () {
-    setValue(KEY_ON, '1', function (ok) {
+    setValue(KEY_ON, '0', function (ok) {
       if (typeof cb === 'function') {
         cb(ok);
       }

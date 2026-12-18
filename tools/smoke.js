@@ -1593,162 +1593,130 @@ function runLinkpassCases() {
 }
 
 function runLayoutCases() {
-  section('layout(GT 466 circle / FIT 408x480)');
+  section('layout(FIT 408x480 only, v1.2.0.r)');
   const Layout = loadCommon('layout');
   const Paginate = loadCommon('paginate');
 
-  test('FIT rect profile keeps the original 408x480 geometry', function () {
-    const g = Layout._pageFor(
-      { screenShape: 'rect', windowWidth: 408, windowHeight: 480, apiVersion: 23 },
-      'index'
-    );
+  test('FIT 408x480 geometry stays pixel-identical', function () {
+    const g = Layout._pageFor({ apiVersion: 23 }, 'index');
     eq(g.w, 408);
     eq(g.h, 480);
     eq(g.menuY, 94);
     eq(g.menuH, 384);
-    eq(g.titleAlign, 'left');
-    eq(g.round, false);
+    eq(g.breakX, 185);
+    eq(g.breakY, 452);
   });
 
-  test('GT circle profile uses 466x466 and compressed vertical geometry', function () {
+  test('v1.2.0.r is rect-only: circle device info still yields 408x480', function () {
     const g = Layout._pageFor(
-      { screenShape: 'circle', windowWidth: 466, windowHeight: 466, apiVersion: 23 },
+      { screenShape: 'circle', windowWidth: 466, windowHeight: 466, apiVersion: 26, model: 'HUAWEI WATCH GT 5' },
       'index'
     );
-    eq(g.w, 466);
-    eq(g.h, 466);
-    eq(g.menuY, 134);
-    eq(g.menuH, 234);
-    eq(g.titleAlign, 'center');
-    eq(g.round, true);
+    eq(g.w, 408);
+    eq(g.h, 480);
+    eq(Object.prototype.hasOwnProperty.call(g, 'round'), false, 'no round flag anymore');
+    eq(Layout.isRound, undefined, 'isRound API removed');
   });
 
-  test('square/round fallback by window ratio when screenShape is absent', function () {
-    eq(Layout._pageFor({ windowWidth: 466, windowHeight: 466 }, 'reader').round, true);
-    eq(Layout._pageFor({ windowWidth: 408, windowHeight: 480 }, 'reader').round, false);
-  });
-
-  test('v1.1.2 ai/rss pages have complete FIT and ROUND geometry', function () {
+  test('ai/rss pages have complete FIT geometry', function () {
     const pages = ['ai', 'rss'];
     for (let i = 0; i < pages.length; i += 1) {
-      const fit = Layout._pageFor({ screenShape: 'rect', windowWidth: 408, windowHeight: 480, apiVersion: 26 }, pages[i]);
-      const rd = Layout._pageFor({ screenShape: 'circle', windowWidth: 466, windowHeight: 466, apiVersion: 26 }, pages[i]);
+      const fit = Layout._pageFor({ apiVersion: 26 }, pages[i]);
       eq(fit.w, 408);
-      eq(rd.w, 466);
-      eq(fit.round, false);
-      eq(rd.round, true);
-      assert(fit.hdrX !== undefined && rd.hdrX !== undefined, pages[i] + ' header geometry');
-      assert(fit.listY > 0 && rd.listY > 0, pages[i] + ' list geometry');
+      assert(fit.hdrX !== undefined, pages[i] + ' header geometry');
+      assert(fit.listY > 0, pages[i] + ' list geometry');
     }
   });
 
-  test('model fallback recognises GT / FIT when dimensions are absent', function () {
-    eq(Layout._pageFor({ model: 'HUAWEI WATCH GT 5' }, 'reader').round, true);
-    eq(Layout._pageFor({ model: 'HUAWEI WATCH FIT 5 Pro' }, 'reader').round, false);
+  test('model name no longer affects profile (GT/FIT both 408x480)', function () {
+    eq(Layout._pageFor({ model: 'HUAWEI WATCH GT 5' }, 'reader').w, 408);
+    eq(Layout._pageFor({ model: 'HUAWEI WATCH FIT 5 Pro' }, 'reader').w, 408);
   });
 
-  test('network tier: FIT 20s / GT 45s / API<24 old 60s and smaller windows', function () {
-    const fit = Layout._netFor({ screenShape: 'rect', apiVersion: 24 });
-    const gt = Layout._netFor({ screenShape: 'circle', apiVersion: 24 });
-    const old = Layout._netFor({ screenShape: 'circle', apiVersion: 20 });
-    const old23 = Layout._netFor({ screenShape: 'circle', apiVersion: 23 });
+  test('network tier: FIT 20s / API<24 slow 60s and smaller windows', function () {
+    const fit = Layout._netFor({ apiVersion: 24 });
+    const old = Layout._netFor({ apiVersion: 20 });
+    const old23 = Layout._netFor({ apiVersion: 23 });
     eq(fit.timeoutMs, 20000);
     eq(fit.maxHtml, 48000);
     eq(fit.respCapBytes, 98304);
     eq(fit.parseWindowChars, 44000);
     eq(fit.slow, false);
-    eq(gt.timeoutMs, 45000);
-    eq(gt.maxHtml, 40000);
-    eq(gt.respCapBytes, 40960);
-    eq(gt.parseWindowChars, 32000);
-    eq(gt.loadMs, 30000);
-    eq(gt.slow, true);
     eq(old.timeoutMs, 60000);
     eq(old.maxHtml, 32000);
     eq(old.maxText, 8000);
     eq(old.respCapBytes, 32000);
     eq(old.parseWindowChars, 28000);
-    eq(old23.timeoutMs, 60000, 'API 23 also uses the old-device tier (threshold <24)');
+    eq(old23.timeoutMs, 60000, 'API 23 also uses the slow tier (threshold <24)');
   });
 
   test('apiVersion defensive parsing: string, number, missing', function () {
-    const str = Layout._netFor({ screenShape: 'rect', apiVersion: '26.0.0' });
+    const str = Layout._netFor({ apiVersion: '26.0.0' });
     eq(str.slow, false, 'string "26.0.0" parsed as 26 >= 24');
-    const num = Layout._netFor({ screenShape: 'rect', apiVersion: 26 });
+    const num = Layout._netFor({ apiVersion: 26 });
     eq(num.slow, false, 'number 26 >= 24');
-    const missing = Layout._netFor({ screenShape: 'rect' });
+    const missing = Layout._netFor({});
     eq(missing.slow, true, 'missing apiVersion defaults to slow tier');
-    const zero = Layout._netFor({ screenShape: 'rect', apiVersion: 0 });
+    const zero = Layout._netFor({ apiVersion: 0 });
     eq(zero.slow, true, 'apiVersion 0 defaults to slow tier');
   });
 
-  test('Layout.init consumes device.getInfo and applies the GT profile', function () {
+  test('Layout.init consumes device.getInfo and applies the slow tier', function () {
     const dev = MOCKS['@system.device'];
     const original = dev.getInfo;
     Layout._reset();
     dev.getInfo = function (options) {
-      options.success({
-        screenShape: 'circle',
-        windowWidth: 466,
-        windowHeight: 466,
-        apiVersion: 24,
-        model: 'HUAWEI WATCH GT 5'
-      });
+      options.success({ screenShape: 'circle', windowWidth: 466, windowHeight: 466, apiVersion: 23 });
     };
     let got = null;
     Layout.init(function (p) {
       got = p;
     });
-    eq(got && got.w, 466);
-    eq(got && got.round, true);
-    eq(Layout.isRound(), true);
-    eq(loadCommon('config').MAX_HTML_CHARS, 32000);
+    eq(got && got.w, 408);
+    eq(got && got.h, 480);
+    eq(got && got.slow, true);
+    eq(got && got.apiVersion, 23);
+    eq(loadCommon('config').MAX_HTML_CHARS, 28000);
     dev.getInfo = original;
     Layout._reset();
   });
 
-  test('round reader body is shorter, so the same text paginates into more pages', function () {
-    const text = '这是一段用于验证圆屏分页的测试正文。'.repeat(120);
-    const fit = Layout._pageFor({ screenShape: 'rect' }, 'reader');
-    const gt = Layout._pageFor({ screenShape: 'circle' }, 'reader');
-    const pFit = Paginate.paginate(text, { fontSize: 24, width: 376, height: fit.bodyH });
-    const pGt = Paginate.paginate(text, { fontSize: 24, width: 376, height: gt.bodyH });
-    eq(pGt.pageCount > pFit.pageCount, true, 'round body 210 < fit body 320');
+  test('reader body is 320 tall and paginates deterministically', function () {
+    const text = '这是一段用于验证方屏分页的测试正文。'.repeat(120);
+    const g = Layout._pageFor({}, 'reader');
+    eq(g.bodyH, 320);
+    const a = Paginate.paginate(text, { fontSize: 24, width: 376, height: g.bodyH });
+    const b = Paginate.paginate(text, { fontSize: 24, width: 376, height: g.bodyH });
+    eq(a.pageCount, b.pageCount);
+    eq(a.pageCount > 1, true);
   });
 
   test('layout geometry lookup never mutates Config defaults', function () {
     const Config = loadCommon('config');
-    Layout._pageFor({ screenShape: 'circle', apiVersion: 8 }, 'settings');
+    Layout._pageFor({ apiVersion: 8 }, 'settings');
     eq(Config.MAX_HTML_CHARS, 44000);
     eq(Config.MAX_TEXT_CHARS, 12000);
     eq(Config.FETCH_TIMEOUT, 20000);
   });
 
-  test('Route maps subpages to pages/round on circle, home stays index', function () {
+  test('Round pages and router rewrite are fully removed (v1.2.0.r)', function () {
+    const fs2 = require('fs');
+    const path2 = require('path');
     const Route = loadCommon('route');
-    Layout._reset();
-    eq(Route._targetUri('pages/reader/reader'), 'pages/reader/reader');
-    eq(Route._targetUri('pages/index/index'), 'pages/index/index');
-    const dev = MOCKS['@system.device'];
-    const original = dev.getInfo;
-    dev.getInfo = function (options) {
-      options.success({ screenShape: 'circle', windowWidth: 466, windowHeight: 466, apiVersion: 24 });
-    };
-    Layout.init(function () {});
-    eq(Route._targetUri('pages/reader/reader'), 'pages/round/reader/reader');
-    eq(Route._targetUri('pages/round/reader/reader'), 'pages/round/reader/reader');
-    eq(Route._targetUri('pages/index/index'), 'pages/index/index');
-    dev.getInfo = original;
-    Layout._reset();
+    eq(Route._targetUri, undefined, 'round rewrite helper removed');
+    const cfg = fs2.readFileSync(path2.join(ROOT_DIR, 'entry', 'src', 'main', 'config.json'), 'utf8');
+    eq(cfg.indexOf('pages/round/') < 0, true, 'config.json has no round pages');
+    const roundDir = path2.join(ROOT_DIR, 'entry', 'src', 'main', 'js', 'MainAbility', 'pages', 'round');
+    eq(fs2.existsSync(roundDir), false, 'pages/round directory deleted');
   });
 
-  test('every g.* field used by HML exists in both FIT and GT geometry', function () {
+  test('every g.* field used by HML exists in FIT geometry', function () {
     const fs2 = require('fs');
     const path2 = require('path');
     const pagesDir = path2.join(
       ROOT_DIR, 'entry', 'src', 'main', 'js', 'MainAbility', 'pages'
     );
-    const names = ['index', 'reader', 'search', 'links', 'shelf', 'settings', 'offline'];
+    const names = ['index', 'reader', 'search', 'links', 'shelf', 'settings', 'offline', 'novel', 'ai', 'rss'];
     for (let i = 0; i < names.length; i += 1) {
       const name = names[i];
       const hml = fs2.readFileSync(path2.join(pagesDir, name, name + '.hml'), 'utf8');
@@ -1758,11 +1726,10 @@ function runLayoutCases() {
       while ((m = re.exec(hml)) !== null) {
         used[m[1]] = true;
       }
-      const fit = Layout._pageFor({ screenShape: 'rect', apiVersion: 23 }, name);
-      const gt = Layout._pageFor({ screenShape: 'circle', apiVersion: 23 }, name);
+      const geoName = name === 'novel' ? 'search' : name;
+      const fit = Layout._pageFor({ apiVersion: 23 }, geoName);
       Object.keys(used).forEach((field) => {
         eq(Object.prototype.hasOwnProperty.call(fit, field), true, name + '.hml g.' + field + ' missing in FIT');
-        eq(Object.prototype.hasOwnProperty.call(gt, field), true, name + '.hml g.' + field + ' missing in GT');
       });
     }
   });
@@ -1928,14 +1895,13 @@ function runVersionCases() {
     /* Release V1.0 起展示名带前缀（'Release V1.0'），清单版本仍是纯数字 1.0.0：
        取展示串中的数字段与清单比对（主版本.次版本必须一致）。 */
     const mIdx = idx.match(/APP_VERSION = '([^']+)'/);
-    const mApp = app.match(/"versionName":\s*"([0-9.]+)"/);
-    const mCfg = cfg.match(/"name":\s*"([0-9.]+)"/);
+    const mApp = app.match(/"versionName":\s*"([^"]+)"/);
+    const mCfg = cfg.match(/"name":\s*"([^"]+)"/);
     assert(mIdx && mApp && mCfg, 'all three version strings found');
-    const disp = mIdx[1].replace(/[^0-9.]/g, '');
-    assert(disp.length > 0, 'display version carries digits: ' + mIdx[1]);
+    const disp = mIdx[1].replace(/^Release\s+V/, '');
+    assert(disp.length > 0, 'display version present: ' + mIdx[1]);
     eq(mApp[1], mCfg[1], 'app.json5 and config.json agree');
-    eq(mApp[1].indexOf(disp) === 0 || disp.indexOf(mApp[1]) === 0, true,
-      'display ' + mIdx[1] + ' matches manifest ' + mApp[1]);
+    eq(disp, mApp[1], 'display ' + mIdx[1] + ' matches manifest ' + mApp[1]);
   });
 }
 
@@ -2293,6 +2259,23 @@ function runAiConfigCases() {
     Cfg.saveKey('', function (ok, reason) {
       eq(ok, false);
       assert(reason.length > 0, 'has reason');
+    });
+  });
+  test('v1.2.0.r has no built-in default key: fresh install is disabled', function () {
+    Cfg.clear(function () {});
+    Cfg.load(function (cfg) {
+      eq(cfg.hasKey, false);
+      eq(cfg.enabled, false);
+      eq(cfg.key, '');
+    });
+  });
+  test('clearing saved key returns to first-run setup state', function () {
+    Cfg.saveKey('sk-abcdef1234', function (ok) { eq(ok, true); });
+    Cfg.load(function (cfg) { eq(cfg.enabled, true); });
+    Cfg.clear(function () {});
+    Cfg.load(function (cfg) {
+      eq(cfg.hasKey, false);
+      eq(cfg.enabled, false);
     });
   });
 }

@@ -1,17 +1,19 @@
 # 轻鸿浏览器（LiteHarmonyBrowser）
 
 > 运行在华为 Lite Wearable 手表上的纯 JS 文本浏览器 / 小说阅读器。
-> 当前版本：**1.1.5（versionCode 1105）** ｜ 工具链 DevEco Studio 26.0.1 / SDK 26.0.1 ｜ 包名：`com.example.litewearbrowser`
-> 目标设备：HUAWEI WATCH FIT 5 Pro（408×480 方屏）+ GT 系列（466×466 圆屏）
+> 当前版本：**1.2.0.r（versionCode 1201）** ｜ 工具链 DevEco Studio 26.0.1 / SDK 26.0.1 ｜ 包名：`com.example.litewearbrowser`
+> 目标设备：**仅** HUAWEI WATCH FIT 5 Pro（408×480 方屏）；v1.2.0.r 起移除圆屏（GT 系列）界面与代码
 
 ## 一、这是什么
 
 - 输入网址或关键词抓取网页正文，按手表屏幕自动分页阅读。
 - 支持书签、历史、离线网页、字号/行距、屏幕常亮。
 - 支持小说搜索：输入书名 → 必应 RSS → 自动打开第一条结果。
-- **v1.1.2 新增增强搜索**：手动保存 DeepSeek API Key（本地持久化）→ Search 找网页 → Fetch 抓取全文 → 纯文本阅读；Key 不写死、不进日志、不进 Git。
+- **v1.1.2 新增增强搜索 / v1.2.0.r 起取消内置 Key**：首次使用必须手动输入并保存 DeepSeek API Key（本地持久化，清除后回到设置视图）→ Search 找网页 → Fetch 抓取全文 → 纯文本阅读；源码/产物/日志/Git 均不含任何 Key。
 - **Key 输入兼容**：系统安全键盘没有 `-` 时，直接输入 `sk` 后面的内容即可，保存时自动补 `sk-`。
 - **v1.1.2 新增 RSS 新闻**：5 个公共 RSS 源，列表/频道/详情三视图，支持阅读原文。
+- **v1.2.0.r 视觉/形态**：Liquid Glass 风格（黑底、半透明玻璃层、1px 高光边、胶囊）；仅方屏 408×480，删除全部圆屏页面与分支；`distroFilter` 仅匹配 `rect` / `408*480`。
+- **v1.2.0.r 已知问题**：必应 RSS 网页搜索在部分网络下仍可能失败（入口 301/302 重定向或返回非 RSS 时被判定失败），待手表稳定后单独修复；本版未改动 `net.js` 搜索链路。
 - 无 WebView，全部由 `@system.fetch` + 自研 HTML/RSS 解析 + 分页渲染实现。
 - 最终 HAP 为 **BIN-only**：页面图片和应用图标均为 `.bin`，安装包内 0 个 PNG（源文件开发阶段仍保留 PNG）。
 - 打包**不含 `.bc` 字节码**：运行时直接解析同名 `.js`，HAP 526,880 → 329,816 B（-37.4%），真机验证正常。
@@ -21,7 +23,7 @@
 
 每个版本的**未签名 `.app`** 可在仓库的 [Releases](https://github.com/ydbeggar/LiteHarmonyBrowser/releases) 页面下载。由于 GitHub 不允许直接上传 `.app` 扩展名，附件以 zip 封装，文件名形如 `LiteHarmonyBrowser-v1.1.2-unsigned-final.app.zip`，解压后得到同名 `.app`。
 
-当前最新 v1.1.4：解压后 `.app` 319,162 B，SHA256 `959AFD53361A382B5418EFA67FF863FA2D23B7627BFA92FBD710F847439A66CC`。
+当前本地最新构建为 **v1.2.0.r（1201，尚未推送 Release）**：`.app` 173,309 B，SHA256 `6E3181809E7EFFC1932CBBF00FB6A25E74677494EF7737482E84ED13D9E14A54`；变更与已知问题见 `docs/v1.2.0.r.md`。历史 v1.1.5：`.app` 319,270 B，SHA256 `777DC6922A0F66019A5E2666AE9BFD5EA38A832EF993CEC1B0147960E056418C`。
 
 未签名包需使用 DevEco Studio 配置本机签名后再安装或上架；仓库内 `dist/unsigned/` 同时保留了历史未签名 `.hap` / `.app`。
 
@@ -45,7 +47,7 @@ tools\build.cmd            # 推荐：自动绕过执行策略限制（内部用
 pwsh -ExecutionPolicy Bypass -File tools\build.ps1   # 等价写法
 ```
 
-流程：冒烟测试（147 条）→ hvigor release 构建 → `pack-app.ps1` 打包到 `dist/unsigned/`（默认剔除 `.bc` 字节码，`-KeepBytecode` 可保留）→ `verify-build.ps1` 检查 0 PNG、0 `.bc`、双端页面齐全、页面 JS <112KB。
+流程：冒烟测试（148 条）→ hvigor release 构建 → `pack-app.ps1` 打包到 `dist/unsigned/`（默认剔除 `.bc` 字节码，`-KeepBytecode` 可保留）→ `verify-build.ps1` 检查 0 PNG、0 `.bc`、方屏 10 页齐全且无圆屏页、页面 JS <112KB。
 
 > **执行策略**：本机 PowerShell 默认 `Restricted`，直接 `pwsh -File tools\build.ps1` 会被拒绝（"脚本未进行数字签名"）。`build.cmd` 已带 `-ExecutionPolicy Bypass`，不需要改系统策略。
 

@@ -37,14 +37,14 @@ export default {
     hasPrevPage: false,
     hasNextPage: false,
     pageLabel: '',
-    prevColor: '#4A4A4C',
-    nextColor: '#4A4A4C',
+    prevColor: '#5C5C63',
+    nextColor: '#5C5C63',
     emptyTitle: '',
     emptySub: '',
     bmColor: '#FFFFFF',
-    hisColor: '#8E8E93',
-    bmBg: '#2D6CFF',
-    hisBg: '#1C1C1E',
+    hisColor: '#9A9AA0',
+    bmBg: '#0091FF',
+    hisBg: '#151517',
     items: [],
     g: Layout.page('shelf')
   },
@@ -108,17 +108,17 @@ export default {
     if (this.mode === 'history') {
       this.emptyTitle = Txt.HISTORY_EMPTY;
       this.emptySub = '打开一篇文章后会自动记录在这里';
-      this.bmColor = '#8E8E93';
+      this.bmColor = '#9A9AA0';
       this.hisColor = '#FFFFFF';
-      this.bmBg = '#1C1C1E';
-      this.hisBg = '#2D6CFF';
+      this.bmBg = '#151517';
+      this.hisBg = '#0091FF';
     } else {
       this.emptyTitle = Txt.BOOKMARKS_EMPTY;
       this.emptySub = '阅读时点击收藏，文章会出现在这里';
       this.bmColor = '#FFFFFF';
-      this.hisColor = '#8E8E93';
-      this.bmBg = '#2D6CFF';
-      this.hisBg = '#1C1C1E';
+      this.hisColor = '#9A9AA0';
+      this.bmBg = '#0091FF';
+      this.hisBg = '#151517';
     }
   },
 
@@ -133,8 +133,8 @@ export default {
     this.hasPager = win.pageCount > 1;
     this.hasPrevPage = win.hasPrev;
     this.hasNextPage = win.hasNext;
-    this.prevColor = win.hasPrev ? '#64B5FF' : '#4A4A4C';
-    this.nextColor = win.hasNext ? '#64B5FF' : '#4A4A4C';
+    this.prevColor = win.hasPrev ? '#3CD3FE' : '#5C5C63';
+    this.nextColor = win.hasNext ? '#3CD3FE' : '#5C5C63';
     this.showHint = !this.hasPager;
     this.countLabel = '共 ' + win.count + ' 条';
     this.hasItems = win.count > 0;

@@ -36,7 +36,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 24px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .hdr-btn-flat {
@@ -55,9 +55,9 @@
 
 .hdr-title {
   width: 200px;
-  height: 32px;
+  height: 36px;
   font-size: 30px;
-  line-height: 32px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -67,7 +67,7 @@
   height: 26px;
   font-size: 17px;
   line-height: 26px;
-  color: #64B5FF;
+  color: #3CD3FE;
   text-align: center;
 }
 
@@ -76,7 +76,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 26px;
 }
 
@@ -95,7 +95,7 @@
   height: 28px;
   font-size: 17px;
   line-height: 28px;
-  color: #64B5FF;
+  color: #3CD3FE;
   text-align: right;
 }
 
@@ -125,7 +125,7 @@
 
 .item-inner {
   width: 376px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 24px;
 }
 
@@ -146,7 +146,7 @@
   height: 18px;
   font-size: 14px;
   line-height: 18px;
-  color: #8E8E93;
+  color: #B3B3B8;
 }
 
 .item-sum {
@@ -156,7 +156,7 @@
   height: 16px;
   font-size: 14px;
   line-height: 16px;
-  color: #64B5FF;
+  color: #3CD3FE;
 }
 
 .state {
@@ -179,9 +179,9 @@
 .state-sub {
   width: 340px;
   height: 30px;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 30px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-align: center;
 }
 
@@ -195,7 +195,7 @@
 
 .channel-inner {
   width: 376px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 24px;
   flex-direction: row;
   align-items: center;
@@ -217,7 +217,7 @@
   height: 32px;
   font-size: 26px;
   line-height: 32px;
-  color: #64B5FF;
+  color: #3CD3FE;
   text-align: right;
 }
 
@@ -236,7 +236,7 @@
   width: 376px;
   font-size: 15px;
   line-height: 20px;
-  color: #8E8E93;
+  color: #B3B3B8;
 }
 
 .d-body {
@@ -251,7 +251,7 @@
   width: 376px;
   font-size: 20px;
   line-height: 26px;
-  color: #64B5FF;
+  color: #3CD3FE;
 }
 
 .d-foot {
@@ -263,17 +263,17 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .primary {
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .btn-txt {
   width: 200px;
   height: 30px;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 30px;
   color: #FFFFFF;
   text-align: center;
