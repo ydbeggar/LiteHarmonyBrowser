@@ -35,7 +35,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 /* 返回钮图标（v3.8）：chevron PNG 42px 居中——28px 文字字形偏小且与圆底不居中 */
@@ -46,9 +46,9 @@
 
 .hdr-title {
   width: 220px;
-  height: 32px;
-  font-size: 22px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
   text-overflow: ellipsis;
@@ -59,7 +59,7 @@
   height: 28px;
   font-size: 15px;
   line-height: 28px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-align: right;
 }
 
@@ -87,7 +87,7 @@
   height: 80px;
   flex-direction: row;
   align-items: center;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 40px;
   padding-left: 20px;
   padding-right: 12px;
@@ -115,7 +115,7 @@
   height: 20px;
   font-size: 13px;
   line-height: 20px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-overflow: ellipsis;
 }
 
@@ -125,7 +125,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 22px;
-  background-color: #2C2C2E;
+  background-color: #232326; background-color: rgba(255,255,255,0.16); border-width: 1px; border-color: #3A3A40; border-color: rgba(255,255,255,0.24);
   margin-left: 8px;
 }
 
@@ -135,7 +135,7 @@
   font-size: 16px;
   line-height: 24px;
   text-align: center;
-  color: #FF453A;
+  color: #FF4245;
 }
 
 .empty {
@@ -148,9 +148,9 @@
 
 .empty-title {
   width: 344px;
-  height: 32px;
-  font-size: 21px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 28px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -158,9 +158,9 @@
 .empty-sub {
   width: 344px;
   height: 66px;
-  font-size: 14px;
-  line-height: 22px;
-  color: #8E8E93;
+  font-size: 18px;
+  line-height: 24px;
+  color: #B3B3B8;
   text-align: center;
   margin-top: 10px;
 }

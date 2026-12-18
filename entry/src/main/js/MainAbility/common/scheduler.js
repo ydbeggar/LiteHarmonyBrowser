@@ -3,7 +3,7 @@
  *
  * 设备分类（2026-11-08 三台实测，屏幕形态 + API 二分）：
  *   - 方屏 + API≥24（FIT5 Pro）：burst 并发安全，预算 4 次/500ms 窗口；
- *   - 圆屏（GT6 等）或 API<24（FIT4 等）：burst 并发不安全，严格串行 1 次。
+ *   - API<24（FIT4 等老方表）：burst 并发不安全，严格串行 1 次。
  * 不用设备型号判断（getInfo 返回值不干净），只用 screenShape + apiVersion。
  *
  * 语法：ES5（var/function），不依赖 Promise/globalThis/正则。
@@ -27,8 +27,8 @@ function burstLimit() {
     return 4;
   }
   var p = Layout.get();
-  /* 圆屏=GT 系列（burst 不安全），API<24=FIT4 等老机型（burst 不安全） */
-  if (p.round || p.apiVersion <= 0 || p.apiVersion < 24) {
+  /* API<24 等老方表（burst 并发不安全） */
+  if (p.apiVersion <= 0 || p.apiVersion < 24) {
     return 1;
   }
   return 4;

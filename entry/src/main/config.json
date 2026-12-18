@@ -3,8 +3,8 @@
     "bundleName": "com.example.litewearbrowser",
     "vendor": "example",
     "version": {
-      "code": 1105,
-      "name": "1.1.5"
+      "code": 1200,
+      "name": "1.2.0.r"
     },
     "apiVersion": {
       "compatible": 60100023,
@@ -23,6 +23,20 @@
       "deliveryWithInstall": true,
       "moduleName": "entry",
       "moduleType": "entry"
+    },
+    "distroFilter": {
+      "screenShape": {
+        "policy": "include",
+        "value": [
+          "rect"
+        ]
+      },
+      "screenWindow": {
+        "policy": "include",
+        "value": [
+          "408*480"
+        ]
+      }
     },
     "abilities": [
       {
@@ -48,16 +62,7 @@
           "pages/offline/offline",
           "pages/novel/novel",
           "pages/ai/ai",
-          "pages/rss/rss",
-          "pages/round/reader/reader",
-          "pages/round/links/links",
-          "pages/round/shelf/shelf",
-          "pages/round/settings/settings",
-          "pages/round/search/search",
-          "pages/round/offline/offline",
-          "pages/round/novel/novel",
-          "pages/round/ai/ai",
-          "pages/round/rss/rss"
+          "pages/rss/rss"
         ]
       }
     ],

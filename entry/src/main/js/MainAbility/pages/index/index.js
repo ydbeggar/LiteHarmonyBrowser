@@ -12,7 +12,7 @@ var SEARCH_PAGE = 'pages/search/search';
 var OFFLINE_PAGE = 'pages/offline/offline';
 /* 关于页显示的版本号：与 AppScope/app.json5、entry/src/main/config.json 同步
    （smoke.js 有三处一致性用例，改动版本号时三处一起改） */
-var APP_VERSION = 'Release V1.1.5';
+var APP_VERSION = 'Release V1.2.0.r';
 
 export default {
   data: {
@@ -37,28 +37,20 @@ export default {
     savedText: '统计中…',
     savedBtn: '清除数据',
     savedBtnColor: '#FFFFFF',
-    /* v1.0.8 设备能力显示 + 强开完整模式 */
-    screenType: '检测中…',
+    /* 设备能力显示 + 强开完整模式（v1.2.0.r：仅方屏，无圆屏形态字段） */
     perfMode: '检测中…',
     forceFullLabel: '强开完整模式',
-    forceFullColor: '#8E8E93',
+    forceFullColor: '#9A9AA0',
     /* v1.0.8 清除全部数据（崩溃修复用） */
     clearAllLabel: '清除全部数据',
     clearAllColor: '#FFFFFF',
-    /* 双屏几何：默认方屏 408×480（与原 CSS 完全一致）；
-       Layout.init 检测到圆屏后整体替换为 466×466 纵向压缩布局。 */
+    /* 方屏几何 408×480（v1.2.0.r 仅有方屏，不再有形态切换） */
     g: Layout.page('index'),
-    /* 形态判定完成前只渲染全屏黑底 boot（g.layoutReady != true）；
-       回调里把 layoutReady 合并进 g 后一次性 setData，最终只构建
-       圆屏或方屏其中一棵，避免 GT6 上整树替换造成的紫色块/残影。 */
   },
 
   onInit() {
     var that = this;
     Layout.init(function () {
-      var geo = Layout.page('index');
-      geo.layoutReady = true;
-      that.g = geo;
       that.refreshCaps();
       Crown.applyLater(that, [
         ['homeList', that.pageIndex === 0],
@@ -102,15 +94,14 @@ export default {
     this.refreshCaps();
   },
 
-  /* v1.0.8 设备能力 + 强开完整模式 */
+  /* 设备档位显示 + 强开完整模式（v1.2.0.r：仅 API 档位决定） */
   refreshCaps() {
-    this.screenType = Layout.isRound() ? '圆屏' : '方屏';
     var p = Layout.get();
-    var limited = p.round || p.apiVersion <= 0 || p.apiVersion < 24;
-    this.perfMode = limited ? '受限' : '完整';
+    var limited = p.apiVersion <= 0 || p.apiVersion < 24;
+    this.perfMode = limited ? '省流' : '标准';
     var ff = Store.loadPrefs().forceFull;
     this.forceFullLabel = ff ? '强开完整模式：已开' : '强开完整模式';
-    this.forceFullColor = ff ? '#30D158' : '#8E8E93';
+    this.forceFullColor = ff ? '#30D158' : '#9A9AA0';
   },
 
   onToggleForceFull() {
@@ -119,8 +110,9 @@ export default {
     prefs.forceFull = next;
     Store.savePrefs(prefs);
     this.forceFullLabel = next ? '强开完整模式：已开' : '强开完整模式';
-    this.forceFullColor = next ? '#30D158' : '#8E8E93';
-    this.perfMode = next ? '完整(强制)' : (Layout.get().round || Layout.get().apiVersion <= 0 || Layout.get().apiVersion < 24) ? '受限' : '完整';
+    this.forceFullColor = next ? '#30D158' : '#9A9AA0';
+    var limited = Layout.get().apiVersion <= 0 || Layout.get().apiVersion < 24;
+    this.perfMode = next ? '标准(强制)' : (limited ? '省流' : '标准');
   },
 
   /* v1.0.8 清除全部数据（崩溃修复用）：二次确认 */
@@ -128,7 +120,7 @@ export default {
     if (!this.clearAllConfirm) {
       this.clearAllConfirm = true;
       this.clearAllLabel = '确认清除全部数据';
-      this.clearAllColor = '#FF453A';
+      this.clearAllColor = '#FF4245';
       return;
     }
     var that = this;
@@ -153,7 +145,7 @@ export default {
     if (!this.savedConfirm) {
       this.savedConfirm = true;
       this.savedBtn = '确认清除数据';
-      this.savedBtnColor = '#FF453A';
+      this.savedBtnColor = '#FF4245';
       return;
     }
     var that = this;

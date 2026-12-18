@@ -1,5 +1,12 @@
 # 交接说明（新会话从这里开始）
 
+> **2026-12-18 更新（v1.2.0.r / 1200，仅方屏）**：基于 v1.1.5 完成方屏专用重构 ——
+> 剔除全部圆屏（删除 `pages/round/`、`ROUND/ROUND_GEO`、圆屏路由/遮罩/测试；`config.json` 加 `distroFilter` rect 408*480）；
+> Liquid Glass 视觉语言（黑底 + 半透明玻璃层 + 1px 高光边 + `#0091FF` tint，rgba 带实色回退）；
+> 取消内置 DeepSeek API Key（首次进入增强搜索必须手输并保存，清除后回 setup）；
+> 内存/稳定性：sway 46ms、load meter 500ms、reader 普通阅读不再重复写 pageText、解析与网络回调 try/catch 兜底。
+> 产物：HAP 182,347 B（-44.7%）/ APP 173,426 B。详见 `docs/v1.2.0.r.md`。
+
 > 本文件记录开发主线状态，**最后更新 2026-11-26**；当前主版本 **v1.1.2（1102）**（v1.1.1 基础上新增 DeepSeek 增强搜索、RSS 新闻、BIN-only 产物与文件 API 加固；v1.0.4/1.0.5 已弃用）。
 > 2026-11-26 恢复档案（会话丢失后重建，含完整证据索引）：内部维护，不随仓库发布。
 > 2026-11-26 已发布到 GitHub（`main`，tag `v1.1.1` / `v1.1.2`）；开发分支 `feat/v1.1.2`；`dist/` 纳入版本库，`entry/build/`、`.hvigor/` 与含证书的 `build-profile.json5` 不入库。

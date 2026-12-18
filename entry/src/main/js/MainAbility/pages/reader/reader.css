@@ -72,7 +72,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 /* 返回钮图标（v3.8）：chevron PNG 42px 居中——28px 文字字形偏小且与圆底不居中 */
@@ -83,9 +83,9 @@
 
 .hdr-title {
   width: 248px;
-  height: 32px;
-  font-size: 22px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
   text-overflow: ellipsis;
@@ -112,7 +112,7 @@
 .page-text {
   width: 376px;
   height: 320px;
-  color: #64B5FF;
+  color: #FFFFFF;
   text-overflow: clip;
 }
 
@@ -144,7 +144,7 @@
   height: 48px;
   top: 0px;
   border-radius: 24px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   justify-content: center;
   align-items: center;
 }
@@ -159,13 +159,13 @@
 
 .nav-next {
   left: 258px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .nav-btn-txt {
   width: 110px;
   height: 28px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 28px;
   text-align: center;
   color: #FFFFFF;
@@ -175,9 +175,9 @@
   width: 376px;
   height: 32px;
   margin-top: 4px;
-  font-size: 14px;
+  font-size: 22px;
   line-height: 32px;
-  color: #8E8E93;
+  color: #9A9AA0;
   text-align: center;
 }
 
@@ -192,7 +192,7 @@
 .tv-title {
   width: 376px;
   height: 44px;
-  font-size: 24px;
+  font-size: 28px;
   line-height: 32px;
   color: #FFFFFF;
   text-overflow: ellipsis;
@@ -201,9 +201,9 @@
 .tv-intro {
   width: 376px;
   height: 108px;
-  font-size: 16px;
-  line-height: 24px;
-  color: #8E8E93;
+  font-size: 20px;
+  line-height: 28px;
+  color: #B3B3B8;
   text-overflow: clip;
   margin-top: 8px;
 }
@@ -218,13 +218,13 @@
 }
 
 .primary {
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .tv-btn-txt {
   width: 360px;
   height: 28px;
-  font-size: 21px;
+  font-size: 24px;
   line-height: 28px;
   text-align: center;
   color: #FFFFFF;
@@ -233,7 +233,7 @@
 .tv-btn-txt2 {
   width: 360px;
   height: 28px;
-  font-size: 19px;
+  font-size: 22px;
   line-height: 28px;
   text-align: center;
   color: #FFFFFF;
@@ -270,9 +270,9 @@
 
 .state-title {
   width: 344px;
-  height: 32px;
-  font-size: 21px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 28px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -280,9 +280,9 @@
 .state-sub {
   width: 344px;
   height: 46px;
-  font-size: 15px;
-  line-height: 23px;
-  color: #8E8E93;
+  font-size: 18px;
+  line-height: 24px;
+  color: #B3B3B8;
   text-align: center;
   margin-top: 8px;
 }
@@ -293,23 +293,23 @@
   height: 6px;
   margin-top: 16px;
   border-radius: 3px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .load-fill {
   width: 0px;
   height: 6px;
   border-radius: 3px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .load-label {
   width: 240px;
-  height: 24px;
+  height: 26px;
   margin-top: 8px;
-  font-size: 15px;
-  line-height: 24px;
-  color: #8E8E93;
+  font-size: 20px;
+  line-height: 26px;
+  color: #B3B3B8;
   text-align: center;
 }
 
@@ -328,7 +328,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
   margin-left: 6px;
   margin-right: 6px;
 }
@@ -336,7 +336,7 @@
 .act-txt {
   width: 156px;
   height: 26px;
-  font-size: 19px;
+  font-size: 22px;
   line-height: 26px;
   text-align: center;
   color: #FFFFFF;
@@ -374,9 +374,9 @@
   height: 52px;
   left: 64px;
   top: 0px;
-  font-size: 28px;
+  font-size: 30px;
   line-height: 52px;
-  color: #2D6CFF;
+  color: #FFFFFF;
   text-align: center;
 }
 
@@ -409,7 +409,7 @@
   height: 100px;
   left: 0px;
   top: 8px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 50px;
 }
 
@@ -419,7 +419,7 @@
   left: 12px;
   top: 14px;
   border-radius: 36px;
-  background-color: #3A3A3C;
+  background-color: #2A2A2D; background-color: rgba(255,255,255,0.22); border-width: 1px; border-color: #44444A; border-color: rgba(255,255,255,0.30);
 }
 
 .cap-img {
@@ -430,15 +430,15 @@
 }
 
 .cap-txt {
-  width: 284px;
+  width: 264px;
   height: 40px;
-  left: 88px;
-  top: 30px;
-  font-size: 32px;
-  letter-spacing: 5px;
-  line-height: 40px;
+  left: 96px;
+  top: 32px;
+  font-size: 30px;
+  letter-spacing: 0px;
+  line-height: 38px;
   color: #FFFFFF;
-  text-align: center;
+  text-align: left;
   text-overflow: ellipsis;
 }
 
@@ -459,7 +459,7 @@
   left: 110px;
   top: 78px;
   border-radius: 3px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .sv-fill {
@@ -468,7 +468,7 @@
   left: 110px;
   top: 78px;
   border-radius: 3px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 /* 底部高斯模糊式 shader（微信 shader.png 同款曲线，v2.8 补入工具页） */
@@ -496,5 +496,5 @@
 
 /* 幽灵（玻璃面）按钮：单类选择器，靠层叠顺序覆盖实心背景 */
 .ghost {
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }

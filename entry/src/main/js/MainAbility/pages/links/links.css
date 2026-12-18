@@ -43,7 +43,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 26px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 /* 返回钮图标（v3.8）：chevron PNG 42px 居中——28px 文字字形偏小且与圆底不居中 */
@@ -54,9 +54,9 @@
 
 .hdr-title {
   width: 220px;
-  height: 32px;
-  font-size: 22px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
   text-overflow: ellipsis;
@@ -67,7 +67,7 @@
   height: 28px;
   font-size: 15px;
   line-height: 28px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-align: right;
   text-overflow: ellipsis;
 }
@@ -91,7 +91,7 @@
   height: 84px;
   flex-direction: row;
   align-items: center;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
   border-radius: 42px;
   padding-left: 24px;
   padding-right: 20px;
@@ -119,7 +119,7 @@
   height: 22px;
   font-size: 14px;
   line-height: 22px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-overflow: ellipsis;
 }
 
@@ -129,7 +129,7 @@
   font-size: 28px;
   line-height: 36px;
   text-align: center;
-  color: #64B5FF;
+  color: #3CD3FE;
 }
 
 .empty {
@@ -143,9 +143,9 @@
 
 .empty-title {
   width: 344px;
-  height: 32px;
-  font-size: 21px;
-  line-height: 32px;
+  height: 36px;
+  font-size: 28px;
+  line-height: 36px;
   color: #FFFFFF;
   text-align: center;
 }
@@ -153,9 +153,9 @@
 .empty-sub {
   width: 344px;
   height: 44px;
-  font-size: 15px;
-  line-height: 22px;
-  color: #8E8E93;
+  font-size: 18px;
+  line-height: 24px;
+  color: #B3B3B8;
   text-align: center;
   margin-top: 8px;
 }
@@ -167,13 +167,13 @@
   justify-content: center;
   align-items: center;
   border-radius: 28px;
-  background-color: #2D6CFF;
+  background-color: #0091FF;
 }
 
 .empty-btn-txt {
   width: 208px;
   height: 28px;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 28px;
   text-align: center;
   color: #FFFFFF;
@@ -194,7 +194,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 24px;
-  background-color: #1C1C1E;
+  background-color: #151517; background-color: rgba(255,255,255,0.095); border-width: 1px; border-color: #2E2E33; border-color: rgba(255,255,255,0.16);
 }
 
 .pager-ic {
@@ -210,6 +210,6 @@
   height: 28px;
   font-size: 17px;
   line-height: 28px;
-  color: #8E8E93;
+  color: #B3B3B8;
   text-align: center;
 }

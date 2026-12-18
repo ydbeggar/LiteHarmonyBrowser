@@ -83,7 +83,7 @@ export default {
        toast 不可见，保存进度与结果必须在界面里直接可见） */
     saveOffLabel: '保存离线',
     saveOffColor: '#FFFFFF',
-    saveTrackBg: '#1C1C1E',
+    saveTrackBg: '#151517',
     saveBarW: 0,
     /* 加载进度（v3.8）：@system.fetch 无传输进度事件——按等待时间给渐进估值
        （爬升至 95%）+ 真实已等待秒数，到手即结束；用户不再面对"黑盒等待" */
@@ -324,14 +324,21 @@ export default {
        避免 PageSink 在低堆/老固件上的兼容问题；全功能档位才用流式 sink。 */
     this.applyLayout(Store.loadPrefs());
     var doc;
-    if (this.isFullMode()) {
-      var sink = PageSink.create(this.layout, {
-        maxText: Config.MAX_TEXT_CHARS,
-        keepText: true
-      });
-      doc = Html.parse(text, url, { sink: sink });
-    } else {
-      doc = Html.parse(text, url);
+    try {
+      if (this.isFullMode()) {
+        var sink = PageSink.create(this.layout, {
+          maxText: Config.MAX_TEXT_CHARS,
+          keepText: true
+        });
+        doc = Html.parse(text, url, { sink: sink });
+      } else {
+        doc = Html.parse(text, url);
+      }
+    } catch (err) {
+      /* v1.2.0.r：解析异常兜底为可读失败态，不让异常冒泡拖垮页面 */
+      text = null;
+      this.onFail('unsupported');
+      return;
     }
     text = null;
     if (doc.kind === 'unsupported') {
@@ -367,9 +374,6 @@ export default {
       return true;
     }
     var p = Layout.get();
-    if (p.round) {
-      return false;
-    }
     if (p.apiVersion <= 0 || p.apiVersion < 24) {
       return false;
     }
@@ -523,7 +527,11 @@ export default {
       this.pageTextB = chunk;
       this.layerB = true;
     }
-    this.pageText = chunk;
+    /* v1.2.0.r：普通阅读不再额外写一份 pageText（省一次大字段 setData / 序列化）；
+       只有书名/目录页（title-view 的 tv-intro 绑定 pageText）才需要同步。 */
+    if (this.showStart) {
+      this.pageText = chunk;
+    }
     this.pageLabel = String(i + 1) + ' / ' + String(this.pageCount);
     this.showNav = (this.hasNext || this.hasPrev) && i >= this.pageCount - 1;
     Session.setPage(this.url, i);
@@ -592,7 +600,7 @@ export default {
         label = '慢速网络 · ' + label;
       }
       that.loadLabel = label;
-    }, 250);
+    }, 500); /* v1.2.0.r：250→500ms，加载仪表 setData 频率减半 */
   },
 
   stopLoadMeter() {
@@ -809,16 +817,16 @@ export default {
     }
     var doc = Session.getDoc(this.url);
     if (!doc) {
-      this.showSaveState('暂无正文可存', '#FF453A', 0, '#1C1C1E');
+      this.showSaveState('暂无正文可存', '#FF4245', 0, '#151517');
       return;
     }
     if (String(doc.url).indexOf('offline://') === 0) {
-      this.showSaveState('已在离线列表', '#64B5FF', 0, '#1C1C1E');
+      this.showSaveState('已在离线列表', '#3CD3FE', 0, '#151517');
       return;
     }
     var that = this;
     this.saveBusy = true;
-    this.showSaveState('保存中 0%', '#FFFFFF', 0, '#2C2C2E');
+    this.showSaveState('保存中 0%', '#FFFFFF', 0, '#232326');
     toast('开始保存到离线');
     /* v1.0.1 崩溃修复：延后一拍再开始写盘——先让本次点击事件与面板重绘返回，
        再进入 10~13 次串行 file 调用与逐片切片；整段包 try/catch，
@@ -833,7 +841,7 @@ export default {
           doc.text,
           function (written, total) {
             var pct = total > 0 ? Math.floor(written * 100 / total) : 0;
-            that.showSaveState('保存中 ' + pct + '%', '#FFFFFF', pct, '#2C2C2E');
+            that.showSaveState('保存中 ' + pct + '%', '#FFFFFF', pct, '#232326');
           },
           function (ok) {
             that.saveBusy = false;
@@ -844,14 +852,14 @@ export default {
             setTimeout(function () {
               try {
                 if (ok) {
-                  that.showSaveState('已保存到离线', '#64B5FF', 100, '#2C2C2E');
+                  that.showSaveState('已保存到离线', '#3CD3FE', 100, '#232326');
                   toast('已保存到离线网页');
                   that.saveResetTimer = setTimeout(function () {
                     that.saveResetTimer = 0;
-                    that.showSaveState('保存离线', '#FFFFFF', 0, '#1C1C1E');
+                    that.showSaveState('保存离线', '#FFFFFF', 0, '#151517');
                   }, 1400);
                 } else {
-                  that.showSaveState('保存失败·重试', '#FF453A', 0, '#1C1C1E');
+                  that.showSaveState('保存失败·重试', '#FF4245', 0, '#151517');
                   toast('保存失败');
                 }
               } catch (err2) {
@@ -862,7 +870,7 @@ export default {
         );
       } catch (err) {
         that.saveBusy = false;
-        that.showSaveState('保存失败·重试', '#FF453A', 0, '#1C1C1E');
+        that.showSaveState('保存失败·重试', '#FF4245', 0, '#151517');
       }
     }, 60);
   },
